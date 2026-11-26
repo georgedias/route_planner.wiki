@@ -1,0 +1,160 @@
+## Running the Application
+
+The Endurance Route Planner supports two operating modes:
+
+- **Local Mode:** Runs the frontend using local application functionality.
+- **Hosted Mode:** Runs the frontend connected to the NestJS API and PostgreSQL/PostGIS backend.
+
+### 1. Install Dependencies
+
+From the project root:
+
+```cmd
+npm install
+```
+
+### 2. Local Mode
+
+Start the frontend in Local Mode:
+
+```cmd
+npm run dev
+```
+
+Or explicitly:
+
+```cmd
+npm run dev:web
+```
+
+Open:
+
+`http://localhost:5173`
+
+Local Mode is the default when `VITE_APP_MODE` is not set to `hosted`.
+
+### 3. Hosted Mode
+
+Hosted Mode requires the API server and frontend to run separately.
+
+**Terminal 1 – Start the API server**
+
+```cmd
+npm run dev:api
+```
+
+The API listens on:
+
+`http://localhost:3000`
+
+The API base path is:
+
+`http://localhost:3000/api/v1`
+
+The API port can be changed using the `PORT` environment variable.
+
+**Terminal 2 – Start the frontend in Hosted Mode**
+
+For Windows Command Prompt:
+
+```cmd
+set VITE_APP_MODE=hosted
+set VITE_API_BASE_URL=http://localhost:3000/api/v1
+npm run dev:web
+```
+
+Open:
+
+`http://localhost:5173`
+
+The API's default CORS configuration allows requests from:
+
+`http://localhost:5173`
+
+To allow additional frontend origins, configure the API's `WEB_ORIGIN` environment variable as a comma-separated list.
+
+Example:
+
+```cmd
+set WEB_ORIGIN=http://localhost:5173,http://localhost:4173
+npm run dev:api
+```
+
+### 4. Production Build
+
+Build both the frontend and API:
+
+```cmd
+npm run build
+```
+
+Build separately:
+
+```cmd
+npm run build:web
+npm run build:api
+```
+
+**Important:** `VITE_APP_MODE` and `VITE_API_BASE_URL` are Vite environment variables. They must be configured before building the frontend so their values are included in the production build.
+
+### 5. Preview the Production Frontend
+
+After building the frontend:
+
+```cmd
+npm run preview --workspace=apps/web
+```
+
+Open the URL reported by Vite, normally:
+
+`http://localhost:4173`
+
+### 6. Code Quality and Type Checking
+
+Run TypeScript checks:
+
+```cmd
+npm run typecheck
+```
+
+Format project files:
+
+```cmd
+npm run format
+```
+
+Check formatting without modifying files:
+
+```cmd
+npm run format:check
+```
+
+### 7. Available Root Commands
+
+| Command | Description |
+|---|---|
+| `npm run dev` | Start frontend in Local Mode |
+| `npm run dev:web` | Start frontend |
+| `npm run dev:api` | Start API server |
+| `npm run build` | Build frontend and API |
+| `npm run build:web` | Build frontend |
+| `npm run build:api` | Build API |
+| `npm run typecheck` | Type-check frontend and API |
+| `npm run format` | Format project files |
+| `npm run format:check` | Check project formatting |
+
+### 8. Runtime Environment Variables
+
+**Frontend**
+
+| Variable | Default / Value | Purpose |
+|---|---|---|
+| `VITE_APP_MODE` | `local` | Selects Local or Hosted Mode |
+| `VITE_API_BASE_URL` | `/api/v1` | API base URL |
+
+**Backend**
+
+| Variable | Default / Value | Purpose |
+|---|---|---|
+| `PORT` | `3000` | API server port |
+| `WEB_ORIGIN` | `http://localhost:5173` | Allowed frontend origin(s) for CORS |
