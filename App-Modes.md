@@ -158,3 +158,9 @@ npm run format:check
 |---|---|---|
 | `PORT` | `3000` | API server port |
 | `WEB_ORIGIN` | `http://localhost:5173` | Allowed frontend origin(s) for CORS |
+
+>[!IMPORTANT]
+The main.ts confirms that CORS is enabled and that the API defaults to port 3000. However, it does not confirm that PostgreSQL/PostGIS is running or that the API can connect to the database. Those are separate Hosted Mode prerequisites.
+
+>[!WARNING]
+Also, the WEB_ORIGIN example must be set in the API terminal before starting the API process; setting it after the server has started will not change its active CORS configuration.
