@@ -1,4 +1,5 @@
 ## Running the Application
+[VITE_APP_MODE](##runtime_environment_variables)
 
 The Endurance Route Planner supports two operating modes:
 
@@ -95,8 +96,10 @@ npm run build:web
 npm run build:api
 ```
 
+[VITE_APP_MODE](#runtime_environment_variables)
+
 >[!IMPORTANT]
-`VITE_APP_MODE` and `VITE_API_BASE_URL` are Vite environment variables. They must be configured before building the frontend so their values are included in the production build.
+`[VITE_APP_MODE](#runtime_environment_variables)` and `VITE_API_BASE_URL` are Vite environment variables. They must be configured before building the frontend so their values are included in the production build.
 
 ### 5. Preview the Production Frontend
 
@@ -165,3 +168,19 @@ The main.ts confirms that CORS is enabled and that the API defaults to port 3000
 
 >[!WARNING]
 Also, the WEB_ORIGIN example must be set in the API terminal before starting the API process; setting it after the server has started will not change its active CORS configuration.
+
+### 9. Application Settings (Vite and Database)
+
+| Variable            | Correct location | Reason                             |
+| ------------------- | ---------------- | ---------------------------------- |
+| `VITE_APP_MODE`     | apps/web/.env.*  | Selects Local or Hosted Mode       |
+| `VITE_API_BASE_URL` | apps/web/.env.*  | Determines the API address         |
+| `PORT`              | apps/api/.env    | Controls the NestJS listening port |
+| `WEB_ORIGIN`        | apps/api/.env    | Controls allowed CORS origins      |
+| `DATABASE_URL`      | apps/api/.env    | Database connection information    |
+| `DATABASE_SSL`      | apps/api/.env    | Database SSL configuration         |
+
+>[!NOTE]
+These variables control the application's runtime environment, not the user's preferences.
+Vite variables are embedded into the frontend at build/startup time.
+
