@@ -95,7 +95,7 @@ npm run build:web
 npm run build:api
 ```
 
-[VITE_APP_MODE](#runtime_environment_variables)
+[VITE_APP_MODE](#8-runtime-environment-variables)
 
 >[!IMPORTANT]
 `[VITE_APP_MODE](#8-runtime-environment-variables)` and `[VITE_API_BASE_URL]` are Vite environment variables. They must be configured before building the frontend so their values are included in the production build.
