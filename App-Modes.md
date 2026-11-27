@@ -51,7 +51,7 @@ The API base path is:
 
 `http://localhost:3000/api/v1`
 
-The API port can be changed using the `PORT` environment variable.
+The API port can be changed using the `PORT` environment variable in the `apps/api/.env` file.
 
 **Terminal 2 – Start the frontend in Hosted Mode**
 
@@ -60,7 +60,7 @@ For Windows Command Prompt:
 ```cmd
 npm run dev:web
 ```
-The command relies on the VITE_APP_MODE and VITE_API_BASE_URL variables set in the `apps/web/.env.*` file(s)
+The command relies on the `VITE_APP_MODE` and `VITE_API_BASE_URL` variables set in the `apps/web/.env.*` file(s)
 
 Open:
 
