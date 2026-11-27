@@ -1,5 +1,4 @@
 ## Running the Application
-[VITE_APP_MODE](##runtime_environment_variables)
 
 The Endurance Route Planner supports two operating modes:
 
@@ -59,10 +58,9 @@ The API port can be changed using the `PORT` environment variable.
 For Windows Command Prompt:
 
 ```cmd
-set VITE_APP_MODE=hosted
-set VITE_API_BASE_URL=http://localhost:3000/api/v1
 npm run dev:web
 ```
+The command relies on the VITE_APP_MODE and VITE_API_BASE_URL variables set in the `apps/web/.env.*` file(s)
 
 Open:
 
@@ -77,9 +75,10 @@ To allow additional frontend origins, configure the API's `WEB_ORIGIN` environme
 Example:
 
 ```cmd
-set WEB_ORIGIN=http://localhost:5173,http://localhost:4173
 npm run dev:api
 ```
+
+The command relies on the `WEB_ORIGIN` variable set in the `apps/api/.env` file which controls the allowed CORS origins
 
 ### 4. Production Build
 
@@ -99,7 +98,7 @@ npm run build:api
 [VITE_APP_MODE](#runtime_environment_variables)
 
 >[!IMPORTANT]
-`[VITE_APP_MODE](#runtime_environment_variables)` and `VITE_API_BASE_URL` are Vite environment variables. They must be configured before building the frontend so their values are included in the production build.
+`[VITE_APP_MODE](#8-runtime-environment-variables)` and `[VITE_API_BASE_URL]` are Vite environment variables. They must be configured before building the frontend so their values are included in the production build.
 
 ### 5. Preview the Production Frontend
 
