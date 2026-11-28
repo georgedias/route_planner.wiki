@@ -24,3 +24,6 @@ endurance-route-planner/
 ```
 ### Architecture Diagram
 <img width="1672" height="941" alt="image" src="https://github.com/user-attachments/assets/84bade1d-5ad3-4127-9737-26e6c51e04ce" />
+
+
+<img width="3112" height="2212" alt="mermaid-diagram" src="https://github.com/user-attachments/assets/676565c9-2b55-4887-af57-db3671c59ec4" />
