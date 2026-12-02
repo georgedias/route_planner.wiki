@@ -23,6 +23,11 @@ endurance-route-planner/
 └── README.md
 ```
 ### Architecture Diagram
+
+#### Hosted 
+<img width="740" height="668" alt="image" src="https://github.com/user-attachments/assets/289eba39-7fb6-46f4-93d6-c87cae65948e" />
+
+#### Repo
 <img width="1672" height="941" alt="image" src="https://github.com/user-attachments/assets/84bade1d-5ad3-4127-9737-26e6c51e04ce" />
 
 
