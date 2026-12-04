@@ -1,4 +1,4 @@
-# Endurance Route Planner – Architecture and Project Structure
+# Endurance Route Planner – Project Structure
 
 ## 1. Project Overview
 
