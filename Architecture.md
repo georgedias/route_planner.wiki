@@ -69,9 +69,10 @@ flowchart TB
 
 <img width="717" height="513" alt="image" src="https://github.com/user-attachments/assets/8437398b-24a6-481c-b893-47b19b39f2ba" />
 
+---
 ### 3. Hosted 
 <img width="740" height="668" alt="image" src="https://github.com/user-attachments/assets/289eba39-7fb6-46f4-93d6-c87cae65948e" />
-
+---
 
 ## 4. Frontend Architecture
 
@@ -308,3 +309,5 @@ The following capabilities remain unimplemented:
 No assumption should be made that routes created in Hosted Mode are being saved to PostgreSQL.
 
 ---
+### 8. HTTP Integration Testing Architecture
+<img width="669" height="720" alt="image" src="https://github.com/user-attachments/assets/35f9dbad-ca46-4b7a-8c17-8a31b583ca76" />
