@@ -70,11 +70,13 @@ flowchart TB
 <img width="717" height="513" alt="image" src="https://github.com/user-attachments/assets/8437398b-24a6-481c-b893-47b19b39f2ba" />
 
 ---
-### 3. Hosted 
+## 3. Hosted 
 <img width="740" height="668" alt="image" src="https://github.com/user-attachments/assets/289eba39-7fb6-46f4-93d6-c87cae65948e" />
 ---
 
 ## 4. Frontend Architecture
+<img width="671" height="555" alt="image" src="https://github.com/user-attachments/assets/b546e5db-4f0f-4908-8a5f-d0d59961b708" />
+
 
 The frontend is built using Vue 3 and TypeScript.
 
