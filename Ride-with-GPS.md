@@ -39,6 +39,9 @@ Ride with GPS functions in [apps/web/src/App.vue](https://github.com/georgedias/
 |Map fitting | Calls existing fitRoute()
 
 ### Route Import Architecture (from Ride with GPS)
+
+<img width="672" height="655" alt="image" src="https://github.com/user-attachments/assets/4b52f6f4-66f7-4a3f-9933-f41ed1446c3d" />
+
 <img width="718" height="427" alt="image" src="https://github.com/user-attachments/assets/5005b004-cece-4662-857b-65a4aa3a3dd7" />
 
 
