@@ -37,3 +37,8 @@ Ride with GPS functions in [apps/web/src/App.vue](https://github.com/georgedias/
 |importRideWithGpsRoute() | Converts provider data into GPX
 |Route import persistence | Reuses existing route store
 |Map fitting | Calls existing fitRoute()
+
+### Route Import Architecture (from Ride with GPS)
+<img width="718" height="427" alt="image" src="https://github.com/user-attachments/assets/5005b004-cece-4662-857b-65a4aa3a3dd7" />
+
+
