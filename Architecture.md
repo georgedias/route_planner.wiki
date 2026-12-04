@@ -41,28 +41,3 @@ endurance-route-planner/
 
 <img width="800" height="748" alt="image" src="https://github.com/user-attachments/assets/a842748e-9af5-4cf2-99d7-66b76c119849" />
 
-### Ride with GPS OAuth
-<img width="747" height="776" alt="image" src="https://github.com/user-attachments/assets/14e4ee83-8226-4212-bb15-1d90256379de" />
-
-The backend implementation is organized into three primary files (apps/api/scr/ride-with-gps/):
-|Source file | Responsibility
-|-- | --
-|ride-with-gps.module.ts | NestJS module registration
-|ride-with-gps.controller.ts | REST endpoints and OAuth callback
-|ride-with-gps.service.ts | Authorization, encryption, session handling and upstream API requests
-
-All integration endpoints use the base path /api/v1/integrations/ridewithgps
-|Method | Endpoint | Purpose
-|-- | -- | --
-|GET | /connect | Generate OAuth authorization URL and state cookie
-|GET | /callback | Validate state and exchange authorization code
-|GET | /status | Determine whether a local integration session exists
-|GET | /routes | List, search and paginate routes
-|GET | /routes/:id | Retrieve route details
-|POST | /disconnect | Attempt token revocation and clear session cookie
-
-
-OAuth Autorization Workflow
-
-<img width="676" height="824" alt="image" src="https://github.com/user-attachments/assets/b71a596a-6223-49c9-81af-fb74c0884fbe" />
-
