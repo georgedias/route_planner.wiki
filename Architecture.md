@@ -1,27 +1,3 @@
-## Project Structure
-
-```text
-endurance-route-planner/
-│
-├── apps/
-│   ├── web/                 # Existing Vue 3 application
-│   │   ├── src/
-│   │   └── package.json
-│   │
-│   └── api/                 # NestJS REST API
-│       ├── src/
-│       ├── database/
-│       └── package.json
-│
-├── packages/
-│   └── shared/              # Shared route domain model
-│       ├── src/
-│       └── package.json
-│
-├── docker-compose.yml
-├── package.json             # npm workspace root
-└── README.md
-```
 ## Architecture Diagrams
 
 ### Development and Production
