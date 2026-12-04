@@ -37,7 +37,4 @@ endurance-route-planner/
 
 <img width="3112" height="2212" alt="mermaid-diagram" src="https://github.com/user-attachments/assets/676565c9-2b55-4887-af57-db3671c59ec4" />
 
-### Checkpoint Creation Workflow
-
-<img width="800" height="748" alt="image" src="https://github.com/user-attachments/assets/a842748e-9af5-4cf2-99d7-66b76c119849" />
 
