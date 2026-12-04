@@ -1,6 +1,6 @@
-## Architecture Diagrams
+# Endurance Route Planner – Architecture
 
-### Development and Production
+## Development and Production
 
 <img width="717" height="513" alt="image" src="https://github.com/user-attachments/assets/8437398b-24a6-481c-b893-47b19b39f2ba" />
 
