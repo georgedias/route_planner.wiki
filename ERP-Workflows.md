@@ -1,6 +1,10 @@
 ## Application Data Flow
 
-### Local route planning
+### Application Start Behavior
+<img width="684" height="793" alt="image" src="https://github.com/user-attachments/assets/1869fced-4947-453e-b9d5-eef1b3fde253" />
+---
+
+### Local Route Planning
 
 The normal Local Mode data flow is:
 
@@ -22,8 +26,8 @@ sequenceDiagram
     Repo->>DB: Save route data
     DB-->>Repo: Storage result
 ```
-
-### Route import
+---
+### Route Import
 
 ```mermaid
 flowchart TD
@@ -44,8 +48,8 @@ flowchart TD
     E --> G
     E --> H
 ```
-
-### Schedule recalculation
+---
+### Schedule Recalculation
 
 The schedule is recalculated when relevant planning inputs change.
 
@@ -61,7 +65,7 @@ The updated calculations are reflected in the route planner and checkpoint infor
 
 ---
 
-## Checkpoint Creation Workflow
+### Checkpoint Creation Workflow
 
 <img width="800" height="748" alt="image" src="https://github.com/user-attachments/assets/a842748e-9af5-4cf2-99d7-66b76c119849" />
 
