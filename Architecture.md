@@ -63,6 +63,10 @@ flowchart TB
 5. **Canonical units:** Route distances and speed calculations use kilometres and kilometres per hour internally, with user-facing unit conversion handled separately.
 6. **Incremental hosted development:** Backend infrastructure is established separately from the currently functional local planning workflow.
 
+### 1.2 Depedency Architecture
+
+<img width="677" height="488" alt="image" src="https://github.com/user-attachments/assets/beaa8b93-923a-4357-bd65-c34c8426915b" />
+
 ---
 
 ## 2. Development and Production
