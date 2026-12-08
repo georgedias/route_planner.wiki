@@ -3,14 +3,14 @@
 The Endurance Route Planner supports two operating modes:
 
 - **Local Mode:** Runs the frontend using local application functionality.
-- **Hosted Mode:** Runs the frontend connected to the NestJS API and PostgreSQL/PostGIS backend.
+- **Hosted Mode:** Runs the frontend with the NestJS API; PostgreSQL/PostGIS is optional.
 
 ### 1. Install Dependencies
 
 From the project root:
 
 ```cmd
-npm install
+npm ci
 ```
 
 ### 2. Local Mode
@@ -35,7 +35,7 @@ Local Mode is the default when `VITE_APP_MODE` is not set to `hosted`.
 
 ### 3. Hosted Mode
 
-Hosted Mode requires the API server and frontend to run separately.
+Hosted development uses separate frontend and API processes. Render serves both on one origin. Leave DATABASE_URL unset or empty for database-free operation.
 
 **Terminal 1 – Start the API server**
 
@@ -55,10 +55,10 @@ The API port can be changed using the `PORT` environment variable in the `apps/a
 
 **Terminal 2 – Start the frontend in Hosted Mode**
 
-For Windows Command Prompt:
+Set `VITE_APP_MODE=hosted` and `VITE_API_BASE_URL=/api/v1` in `apps/web/.env.hosted.local`. For Windows Command Prompt:
 
 ```cmd
-npm run dev:web
+npm run dev:hosted
 ```
 The command relies on the `VITE_APP_MODE` and `VITE_API_BASE_URL` variables set in the `apps/web/.env.*` file(s)
 
@@ -136,6 +136,7 @@ npm run format:check
 |---|---|
 | `npm run dev` | Start frontend in Local Mode |
 | `npm run dev:web` | Start frontend |
+| `npm run dev:hosted` | Start frontend with hosted Vite mode |
 | `npm run dev:api` | Start API server |
 | `npm run build` | Build frontend and API |
 | `npm run build:web` | Build frontend |
@@ -161,7 +162,7 @@ npm run format:check
 | `WEB_ORIGIN` | `http://localhost:5173` | Allowed frontend origin(s) for CORS |
 
 >[!IMPORTANT]
-The main.ts confirms that CORS is enabled and that the API defaults to port 3000. However, it does not confirm that PostgreSQL/PostGIS is running or that the API can connect to the database. Those are separate Hosted Mode prerequisites.
+The main.ts confirms that CORS is enabled and that the API defaults to port 3000. However, it does not confirm that PostgreSQL/PostGIS is running or that the API can connect to the database. Database connectivity is required only when DATABASE_URL is configured.
 
 >[!WARNING]
 Also, the WEB_ORIGIN example must be set in the API terminal before starting the API process; setting it after the server has started will not change its active CORS configuration.
@@ -181,3 +182,9 @@ Also, the WEB_ORIGIN example must be set in the API terminal before starting the
 These variables control the application's runtime environment, not the user's preferences.
 Vite variables are embedded into the frontend at build/startup time.
 
+
+## 10. Production and verification
+
+See [[Deployment]] for Render and local production scripts. Both modes restore the current browser workspace; API-backed features require the API even in local mode. Never put secrets in VITE_* variables.
+
+`npm run verify` runs type checks, tests and build; `npm run test:persistence` runs persistence tests. See the [root README](https://github.com/georgedias/route_planner/blob/v1.0.0/README.md) for all commands.

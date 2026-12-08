@@ -1,18 +1,29 @@
-Implementation sequence
+# Routes Storage Architecture
 
-|Stage | Action | Implementation | Status
-| :--: | --| -- | --
-| 1 |My Routes |Display and manage locally saved routes in My Routes | First
-| 2 |My Routes |Add All Routes, Local, and Hosted views | Second
-| 3 |Route transfer |Implement transfers between Local and Hosted storage | Third
-| 4 |Multi-device access |Implement hosted route CRUD and database persistence | Fourth
-| 5 |Synchronisation |Consider optional synchronisation and conflict resolution | Future
+ERP v1.0.0 uses browser persistence in both Local and Hosted modes. The account ID identifies a storage namespace, not a server-side route owner.
 
+```mermaid
+flowchart TD
+ I[Resolved identity] --> R[Scoped LocalRouteRepository]
+ R --> G[Guest namespace]
+ R --> A[Connected account namespace]
+ G --> GA[Active route and My Routes]
+ A --> AA[Active route and My Routes]
+ GA --> S[(IndexedDB / localStorage fallback)]
+ AA --> S
+ GA -. Explicit copy .-> AA
+```
 
-1. My Routes – Local: Make the existing locally saved routes visible and manageable.
-2. My Routes – Hosted layout: Introduce the All Routes, Local, and Hosted views, even before hosted route storage is available.
-3. Route transfer: Implement Save to Hosted and Copy to Local once hosted route CRUD is implemented.
-4. Multi-device access: Complete hosted authentication and database persistence.
-5. Future synchronisation: Consider optional synchronisation and conflict resolution.
+## Guest and connected workspaces
 
-<img width="2038" height="1298" alt="mermaid-diagram (1)" src="https://github.com/user-attachments/assets/55336fad-71e6-427c-85aa-195a2c32a647" />
+The profile menu shows Guest or the authenticated Ride with GPS display name. Connect using your own provider login; developer credentials are shared server-side. Existing guest routes retain their original storage keys. Each connected account has a separate active route and My Routes library keyed by its authenticated numeric account ID. Connect/disconnect saves the current workspace and reloads the page to select the appropriate workspace. Copy guest routes explicitly from the profile menu; the guest active route and saved library are copied as new saved entries, and repeated copying may create duplicates. Disconnect does not delete local routes.
+
+At startup ERP attempts to resolve account identity before restoring the workspace. If identity lookup fails, it loads Guest and displays a warning; reload to retry. Open tabs retain their original workspace until reload. Settings remain browser-wide. Storage is scoped to origin and browser profile, is not encrypted by ERP, and is not a security boundary. Use separate browser profiles on shared computers; export important routes before clearing site data. No cross-device synchronization or server route storage is implemented. The profile menu includes a privacy notice explaining cookies, browser storage and upstream map/discovery requests.
+
+## Persistence lifecycle
+
+`main.ts` restores before mounting. `activeRoutePersistence.ts` validates restored routes, coalesces changes and flushes on page hide or hidden visibility. `localRouteRepository.ts` uses IndexedDB, localStorage fallback and a pending active-route journal. The existing guest namespace is retained. My Routes entries are saved separately from the active route.
+
+## Future server storage
+
+`hostedRouteRepository.ts` is a placeholder. Database infrastructure and schema do not provide working route CRUD, server-enforced ownership or cross-device sync. These are proposed Phase V enhancements; do not assume a cloud backup exists. Export GPX for portability.

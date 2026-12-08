@@ -1,8 +1,20 @@
 ## Application Data Flow
 
 ### Application Start Behavior
-<img width="684" height="793" alt="image" src="https://github.com/user-attachments/assets/1869fced-4947-453e-b9d5-eef1b3fde253" />
----
+
+```mermaid
+flowchart TD
+ A[Start application] --> B[Resolve provider identity]
+ B -->|Connected| C[Account workspace]
+ B -->|Disconnected| D[Guest workspace]
+ B -->|Lookup failure| E[Guest with warning]
+ C --> F[Restore active route if available]
+ D --> F
+ E --> F
+ F --> G[Install autosave and mount UI]
+```
+
+Connect and disconnect flush the current workspace before reload. Copy Guest Routes explicitly copies guest entries into the connected library without deleting originals.
 
 ### Local Route Planning
 
@@ -22,7 +34,7 @@ sequenceDiagram
     Store->>Calc: Recalculate schedule
     Calc-->>Store: Updated distances and times
     Store-->>UI: Updated reactive state
-    Store->>Repo: Persist route changes
+    Store->>Repo: Schedule active route autosave
     Repo->>DB: Save route data
     DB-->>Repo: Storage result
 ```
@@ -67,6 +79,4 @@ The updated calculations are reflected in the route planner and checkpoint infor
 
 ### Checkpoint Creation Workflow
 
-<img width="800" height="748" alt="image" src="https://github.com/user-attachments/assets/a842748e-9af5-4cf2-99d7-66b76c119849" />
-
----
+Open the editor from a sidebar action, route click or discovered rest stop. Enter name, distance, segment speed and stop duration. Map-created checkpoints can change type except to Finish. Validate distance and proximity; on conflict choose Cancel, Edit Location or Replace Existing Checkpoint. Finish is protected and replacement is blocked for multiple conflicts. Confirm to update the schedule and autosave. See [[Home]] and the [frontend README](https://github.com/georgedias/route_planner/blob/v1.0.0/apps/web/README.md).

@@ -4,82 +4,33 @@
 
 ```mermaid
 flowchart TB
-    User[User]
-
-    subgraph Frontend["apps/web – Vue 3 Frontend"]
-        UI[Application UI]
-        Store[Pinia Route Store]
-        Services[Application Services]
-        Map[MapLibre Map]
-        Calculations[Turf / Route Calculations]
-        Settings[Application Settings]
-    end
-
-    subgraph Shared["packages/shared"]
-        Models[Shared Route Models]
-    end
-
-    subgraph Local["Local Mode"]
-        Repository[Route Repository]
-        IndexedDB[(IndexedDB)]
-        LocalStorage[(localStorage Fallback)]
-        Files[GPX / TCX Import and Export]
-    end
-
-    subgraph Hosted["Hosted Mode – Foundation"]
-        API[NestJS REST API]
-        Health[Health Endpoint]
-        ORM[TypeORM]
-        DB[(PostgreSQL / PostGIS)]
-    end
-
-    User --> UI
-    UI --> Store
-    UI --> Map
-    Store --> Calculations
-    Store --> Services
-    Store --> Settings
-
-    Models --> Store
-    Models --> API
-
-    Services --> Repository
-    Services --> Files
-    Repository --> IndexedDB
-    Repository --> LocalStorage
-
-    Services -. Future hosted operations .-> API
-    API --> Health
-    API --> ORM
-    ORM --> DB
+ U[User] --> UI[Vue UI / Pinia]
+ UI --> C[Route calculations / GPX and TCX import]
+ UI --> M[MapLibre / OSM tiles]
+ UI --> W[Workspace repository]
+ W --> G[(Guest browser storage)]
+ W --> A[(Account browser storage)]
+ UI --> API[NestJS API / rate limiter]
+ API --> R[Ride with GPS OAuth and routes]
+ API --> O[Overpass rest stop discovery]
+ API --> H[Health endpoint]
+ H -. Optional TypeORM .-> D[(PostgreSQL / PostGIS)]
+ S[Shared TypeScript models] --> UI
+ S --> API
 ```
 
-### 1.1. Architecture principles
-
-1. **Separation of concerns:** User interface, route state, persistence, and shared domain models are separated.
-2. **Shared models:** The frontend and backend consume common TypeScript route definitions.
-3. **Local-first operation:** Core route planning does not depend on a running API or database.
-4. **Repository abstraction:** Route persistence is separated from the route store so different storage implementations can be used.
-5. **Canonical units:** Route distances and speed calculations use kilometres and kilometres per hour internally, with user-facing unit conversion handled separately.
-6. **Incremental hosted development:** Backend infrastructure is established separately from the currently functional local planning workflow.
-
-### 1.2 Depedency Architecture
-
-<img width="677" height="488" alt="image" src="https://github.com/user-attachments/assets/beaa8b93-923a-4357-bd65-c34c8426915b" />
-
----
+Core calculations and persistence remain frontend responsibilities. The API is not a cloud route repository. Shared models, canonical km/km/h units, separation of concerns and local-first planning remain architectural principles.
 
 ## 2. Development and Production
 
-<img width="717" height="513" alt="image" src="https://github.com/user-attachments/assets/8437398b-24a6-481c-b893-47b19b39f2ba" />
+Development uses Vite and NestJS separately; the Vite proxy forwards `/api/v1` to the API. Render Docker builds both workspaces and NestJS serves the frontend and API on one HTTPS origin.
 
----
-## 3. Hosted 
-<img width="740" height="668" alt="image" src="https://github.com/user-attachments/assets/289eba39-7fb6-46f4-93d6-c87cae65948e" />
----
+## 3. Hosted Mode
+
+Public access permits anonymous planning. Individual Ride with GPS authorization enables import and identity-based browser workspaces. Database infrastructure is optional. See [[Deployment]].
 
 ## 4. Frontend Architecture
-<img width="671" height="555" alt="image" src="https://github.com/user-attachments/assets/b546e5db-4f0f-4908-8a5f-d0d59961b708" />
+
 
 
 The frontend is built using Vue 3 and TypeScript.
@@ -95,7 +46,7 @@ It provides the application shell and navigation between the main application ar
 - Route Planner
 - Settings
 - Help
-- Other navigation entries that may represent future functionality
+- My Routes, Ride with GPS and rest stop discovery
 
 The Route Planner is kept mounted while navigating to Settings or Help so that the map and planner state are not unnecessarily destroyed and recreated.
 
@@ -175,55 +126,7 @@ Imported route geometry is used as the basis for subsequent planning.
 
 ## 5. Persistence Architecture
 
-The application uses a repository abstraction to separate route storage from the route store.
-
-The repository interface allows the application to use different persistence implementations depending on its operating mode.
-
-```mermaid
-flowchart TD
-    Store[Pinia Route Store]
-    Interface[Route Repository Interface]
-
-    Local[Local Route Repository]
-    Hosted[Hosted Route Repository]
-
-    IDB[(IndexedDB)]
-    Fallback[(localStorage Fallback)]
-    Server[NestJS API]
-
-    Store --> Interface
-    Interface --> Local
-    Interface --> Hosted
-
-    Local --> IDB
-    IDB -. Fallback when needed .-> Fallback
-
-    Hosted -. Future implementation .-> Server
-```
-
-### 5.1 Local Mode
-
-Local Mode is the currently usable route-planning workflow.
-
-The local repository uses browser-based persistence:
-
-1. IndexedDB is used for route storage.
-2. localStorage provides a fallback.
-3. Route information can be restored when the application is reopened in the same browser environment.
-
-Local Mode supports route planning without requiring the backend API or PostgreSQL database.
-
-Browser persistence is not cloud storage. Users should export important routes and retain their own copies.
-
-### 5.2 Hosted Mode
-
-Hosted Mode establishes the foundation for future server-side persistence.
-
-The repository abstraction provides a place for hosted operations, but full hosted route creation, retrieval, updating, and deletion are not yet implemented.
-
-The API and database infrastructure should therefore not be treated as a completed cloud route-storage system.
-
----
+At startup the frontend resolves the authenticated account, selects a scoped LocalRouteRepository, restores the active route, and installs autosave before mounting. IndexedDB is preferred with localStorage fallback and a pending-write journal. Guest storage retains its original keys. Account storage is separate by provider ID. Settings are browser-wide. HostedRouteRepository is a placeholder, not a working server repository. See [[Routes-Storage-Architecture]].
 
 ## 6. Shared Package Architecture
 
@@ -271,7 +174,7 @@ It provides the foundation for future hosted functionality and database-backed o
 The current configuration includes:
 
 - NestJS configuration support.
-- TypeORM database integration.
+- Optional TypeORM database integration when DATABASE_URL is configured.
 - PostgreSQL connection configuration using `DATABASE_URL`.
 - Automatic entity loading configuration.
 - Database connection retry settings.
@@ -299,21 +202,10 @@ PostGIS provides spatial database functionality that can support future geograph
 
 The database is managed locally using Docker Compose.
 
-### 7.5 Current backend limitations
+### 7.5 Integrations and limitations
 
-The backend is infrastructure, not yet a complete hosted route-management service.
+The API implements Ride with GPS OAuth, identity, route list/detail and disconnect, plus Overpass rest stop discovery and configurable rate limiting. See [[Ride-with-GPS]] and [[Deployment]]. Hosted route CRUD, server-enforced route ownership, cross-device synchronization and general ERP account authentication remain unimplemented.
 
-The following capabilities remain unimplemented:
+## 8. HTTP Integration Testing Architecture
 
-- Hosted route CRUD endpoints.
-- Database-backed route persistence.
-- User authentication.
-- Account ownership and authorization.
-- Account-based route management.
-- Ride with GPS OAuth integration.
-
-No assumption should be made that routes created in Hosted Mode are being saved to PostgreSQL.
-
----
-### 8. HTTP Integration Testing Architecture
-<img width="669" height="720" alt="image" src="https://github.com/user-attachments/assets/35f9dbad-ca46-4b7a-8c17-8a31b583ca76" />
+The Node test scripts exercise backend, HTTP integration, frontend validation/workflow, route-store integration and persistence. `npm run verify` combines type checking, tests and build. The 157-test passing result belongs to the accepted Phase III baseline, not a new full v1.0.0 test run. The release build and production checks passed by user report. See [[Phase-V-Maintenance]].

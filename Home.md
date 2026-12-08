@@ -1,5 +1,9 @@
 # Endurance Route Planner – User Guide
 
+**v1.0.0 — Initial Public Cloud Release (December 7, 2026).** Phases I–IV are accepted; Phase V is active.
+
+[Open ERP](https://endurance-route-planner.onrender.com/) · [Release v1.0.0](https://github.com/georgedias/route_planner/releases/tag/v1.0.0) · [[Deployment]] · [[Phase-V-Maintenance]]
+
 ## 1. Introduction
 
 The **Endurance Route Planner** is a planning tool for long-distance endurance cycling. It helps cyclists plan routes, divide them into manageable segments, schedule checkpoints and rest stops, estimate arrival and departure times, and produce printable checkpoint cue sheets.
@@ -21,7 +25,7 @@ The application combines route distances, planned average speeds, checkpoint loc
 - Calculate estimated checkpoint arrival and departure times.
 - Calculate accumulated distance and projected finish time.
 - Recalculate the schedule automatically when relevant route, speed, or stop-duration values change.
-- Import and export GPX and TCX route files.
+- Import GPX and TCX route files and export GPX.
 - Generate printable checkpoint cue sheets.
 
 ### What the application is not
@@ -55,7 +59,7 @@ The main navigation provides access to:
 
 - **Route Planner** – Create and edit your route plan.
 - **My Routes** – Intended for managing saved routes; availability depends on implementation.
-- **Ride with GPS** – Intended for future integration.
+- **Ride with GPS** – Connect and import routes from your authorized account.
 - **Settings** – Configure application preferences.
 - **Help** – Open this user guide.
 
@@ -210,7 +214,7 @@ Actual results will depend on conditions during the ride.
 
 ## 6. GPX and TCX Files
 
-The application supports importing and exporting GPX and TCX route files in Local Mode.
+Both modes support GPX and TCX import and GPX export.
 
 These formats allow route information to be transferred between compatible cycling applications and devices.
 
@@ -227,7 +231,7 @@ Imported waypoint names should be retained where available.
 
 ### Exporting a route
 
-Use the application's export functionality to produce a GPX or TCX file.
+Use the application's export functionality to produce a GPX file.
 
 The exported file can then be used with compatible applications and devices.
 
@@ -346,45 +350,21 @@ Changing settings affects application preferences and display behaviour; it does
 
 ## 9. Local Mode and Hosted Mode
 
-The application distinguishes between Local Mode and Hosted Mode.
+Core planning works without an API or database. Hosted mode enables the API-backed integrations; the public Render service serves both frontend and API. Both modes use browser storage for routes. See [[App-Modes]].
 
-### Local Mode
+### Account profile and My Routes
 
-Local Mode supports route planning and browser-based persistence.
+The profile menu displays Guest or the connected Ride with GPS name and initials. Connect using your own provider account, then browse or import authorized routes. My Routes saves routes in the current workspace. Disconnect restores Guest; reconnect restores the account workspace. Copy Guest Routes opens an ERP-themed confirmation dialog and copies the guest active route and saved library as new saved entries, leaving originals intact. Cancel makes no copies. Repeated copying may create duplicates.
 
-Route information is stored in the browser, allowing the user to continue working with locally saved data after closing and reopening the application in the same browser environment.
+Browser data is scoped to origin and browser profile, not synchronized across devices. Settings are browser-wide. Use separate browser profiles on shared computers and export important routes as GPX backups. See [[Routes-Storage-Architecture]] and [[Ride-with-GPS]].
 
-Local Mode supports GPX and TCX import and export.
+### Rest stop discovery
 
-Because data is stored in the browser, it is important to understand that browser storage is not the same as a cloud backup. Clearing browser data or changing browsers or devices may affect access to locally stored routes.
+With the API running, search mapped places near the route using supported categories and radius. Results are estimates from OpenStreetMap/Overpass, not verified opening hours or road detours. Route coordinates are sent to the discovery service.
 
-Export important routes regularly.
+## 10. Future development
 
-### Hosted Mode
-
-Hosted Mode provides the application interface and API infrastructure.
-
-However, hosted route CRUD operations and database-backed route persistence are not yet implemented. Hosted authentication and account-based route management are also not yet available.
-
-Do not assume that routes are being saved to a hosted account or database.
-
----
-
-## 10. Features Planned for Future Development
-
-Some navigation options and integrations are placeholders for future functionality.
-
-These include:
-
-- My Routes and hosted route management.
-- Ride with GPS integration.
-- Points of Interest (POI) search.
-- Hosted user authentication.
-- Database-backed route saving and loading.
-
-The availability of these features may change as development progresses.
-
----
+Server-side route storage, cross-device synchronization, configurable map providers and performance improvements are proposed Phase V work. See [[Phase-V-Maintenance]].
 
 ## 11. Planning Recommendations
 
@@ -431,7 +411,7 @@ Remember that estimated times are calculated from the entered planning values.
 
 ### A route is not available after reopening the application
 
-In Local Mode, route persistence depends on browser storage. Confirm that you are using the same browser and have not cleared its stored site data.
+In both modes, confirm the same browser profile, origin and account workspace. If identity lookup fails, ERP loads Guest with a warning; reload to retry. Clearing site data may remove routes.
 
 Hosted database-backed route persistence is not currently available.
 

@@ -17,7 +17,7 @@ The architecture separates the application into three main workspaces:
 The application supports two operating modes:
 
 - **Local Mode:** Route planning and persistence are handled in the browser. The backend and database are not required.
-- **Hosted Mode:** Provides the foundation for server-side API and database functionality. Full hosted route persistence and authentication are not yet implemented.
+- **Hosted Mode:** Provides the foundation for server-side API and database functionality. Ride with GPS OAuth and account-scoped browser storage are implemented; server route persistence is not.
 
 ---
 
@@ -32,67 +32,57 @@ E:\route_planner
 The following tree shows the confirmed workspace layout and important source files. It is a documentation view of the known structure, not a guarantee that every file in the repository is listed.
 
 ```text
-route_planner/
-│
-├── apps/
-│   │
-│   ├── web/                         # Vue 3 frontend application
-│   │   ├── src/
-│   │   │   ├── App.vue              # Main application interface
-│   │   │   ├── main.ts              # Frontend entry point
-│   │   │   ├── style.css            # Global styles
-│   │   │   ├── env.d.ts             # TypeScript environment definitions
-│   │   │   │
-│   │   │   ├── config/
-│   │   │   │   ├── appConfig.ts     # Application configuration
-│   │   │   │   └── runtimeMode.ts   # Local / Hosted runtime mode
-│   │   │   │
-│   │   │   ├── services/
-│   │   │   │   ├── routeFiles.ts    # GPX / TCX file operations
-│   │   │   │   └── persistence/
-│   │   │   │       ├── routeRepository.ts
-│   │   │   │       ├── localRouteRepository.ts
-│   │   │   │       └── hostedRouteRepository.ts
-│   │   │   │
-│   │   │   ├── stores/
-│   │   │   │   ├── routeStore.ts    # Route state and planning logic
-│   │   │   │   └── settingsStore.ts # Application preferences
-│   │   │   │
-│   │   │   └── types/
-│   │   │       └── route.ts         # Frontend route type definitions
-│   │   │
-│   │   ├── index.html
-│   │   ├── package.json
-│   │   ├── tsconfig.json
-│   │   ├── tsconfig.app.json
-│   │   └── vite.config.ts
-│   │
-│   └── api/                         # NestJS backend application
-│       ├── src/
-│       │   ├── main.ts              # API entry point
-│       │   ├── app.module.ts        # Root NestJS module
-│       │   │
-│       │   └── health/
-│       │       ├── health.controller.ts
-│       │       └── health.module.ts
-│       │
-│       ├── database/                # Database-related workspace area
-│       └── package.json
-│
-├── packages/
-│   │
-│   └── shared/                      # Shared application models
-│       ├── src/
-│       │   ├── index.ts             # Shared package exports
-│       │   └── route.ts             # Shared route model
-│       │
-│       └── package.json
-│
-├── docker-compose.yml               # Local infrastructure configuration
-├── package.json                     # Root workspace configuration
-├── package-lock.json
-├── .prettierrc.json                 # Formatting configuration
-└── README.md
+README.md
+apps/api/README.md
+apps/api/src/app.module.ts
+apps/api/src/health/health.controller.ts
+apps/api/src/health/health.module.ts
+apps/api/src/main.ts
+apps/api/src/rate-limit.ts
+apps/api/src/rest-stop-discovery/rest-stop-discovery.controller.ts
+apps/api/src/rest-stop-discovery/rest-stop-discovery.module.ts
+apps/api/src/rest-stop-discovery/rest-stop-discovery.service.ts
+apps/api/src/ride-with-gps/ride-with-gps.controller.ts
+apps/api/src/ride-with-gps/ride-with-gps.module.ts
+apps/api/src/ride-with-gps/ride-with-gps.service.ts
+apps/web/README.md
+apps/web/src/App.vue
+apps/web/src/config/appConfig.ts
+apps/web/src/config/runtimeMode.ts
+apps/web/src/env.d.ts
+apps/web/src/main.ts
+apps/web/src/services/persistence/activeRoutePersistence.ts
+apps/web/src/services/persistence/hostedRouteRepository.ts
+apps/web/src/services/persistence/localRouteRepository.ts
+apps/web/src/services/persistence/routeRepository.ts
+apps/web/src/services/rideWithGps.ts
+apps/web/src/services/rideWithGpsClient.ts
+apps/web/src/services/rideWithGpsImport.ts
+apps/web/src/services/routeFiles.ts
+apps/web/src/services/workspace.ts
+apps/web/src/stores/routeStore.ts
+apps/web/src/stores/settingsStore.ts
+apps/web/src/style.css
+apps/web/src/types/route.ts
+deployment/render/Dockerfile
+deployment/render/Dockerfile.dockerignore
+docker-compose.yml
+package-lock.json
+package.json
+packages/shared/src/index.ts
+packages/shared/src/route.ts
+render.yaml
+scripts/build-local-production.cmd
+scripts/check-local-production.cmd
+scripts/rwgps-ts-loader.cjs
+scripts/start-local-production-api.cmd
+scripts/start-local-production-web.cmd
+scripts/test-active-route-persistence.cjs
+scripts/test-rwgps-frontend.cjs
+scripts/test-rwgps-http.cjs
+scripts/test-rwgps-integration.cjs
+scripts/test-rwgps-workflow.cjs
+scripts/test-rwgps.cjs
 ```
 
 ### Important frontend files
@@ -103,10 +93,10 @@ route_planner/
 | `apps/web/src/main.ts` | Initializes the Vue application and its application-level services |
 | `apps/web/src/stores/routeStore.ts` | Manages route state, checkpoints, and planning calculations |
 | `apps/web/src/stores/settingsStore.ts` | Manages application preferences and defaults |
-| `apps/web/src/services/routeFiles.ts` | Handles GPX and TCX import/export |
+| `apps/web/src/services/routeFiles.ts` | Handles GPX and TCX import and GPX export |
 | `apps/web/src/services/persistence/routeRepository.ts` | Defines the route persistence abstraction |
 | `apps/web/src/services/persistence/localRouteRepository.ts` | Implements browser-based route persistence |
-| `apps/web/src/services/persistence/hostedRouteRepository.ts` | Hosted persistence implementation entry point |
+| `apps/web/src/services/persistence/hostedRouteRepository.ts` | Placeholder for future hosted persistence |
 | `apps/web/src/config/runtimeMode.ts` | Determines the application runtime mode |
 | `apps/web/src/types/route.ts` | Frontend route-related types |
 
@@ -158,7 +148,7 @@ apps/api
 packages/shared
 ```
 
-The package versions were established as `0.2.0` during the monorepo setup.
+Root and all workspace package versions are `1.0.0` in the accepted release.
 
 ---
 
@@ -184,7 +174,7 @@ npm run dev
 
 The frontend can operate in Local Mode without the API or database.
 
-### Start PostgreSQL/PostGIS
+### Start PostgreSQL/PostGIS (optional)
 
 Start Docker Desktop, then run:
 
@@ -275,78 +265,22 @@ Do not commit real database credentials, passwords, or other secrets to the repo
 
 ## 6. Current Implementation Status
 
-The following table distinguishes the current application capabilities from planned functionality.
-
-| Feature | Status |
+| Capability | v1.0.0 status |
 |---|---|
-| Vue 3 route-planning interface | Implemented |
-| Interactive MapLibre map | Implemented |
-| Route and checkpoint state management | Implemented |
-| Reactive schedule calculations | Implemented |
-| Overall average speed planning | Implemented |
-| Individual segment speed planning | Implemented |
-| Stop and rest duration planning | Implemented |
-| Kilometre and mile display | Implemented |
-| Application settings | Implemented |
-| GPX import/export | Implemented in Local Mode |
-| TCX import/export | Implemented in Local Mode |
-| Browser-based route persistence | Implemented in Local Mode |
-| Checkpoint cue sheet printing | Implemented |
-| Help and user guide page | Implemented |
-| NestJS API foundation | Implemented |
-| PostgreSQL/PostGIS infrastructure | Implemented |
-| API/database health check | Implemented |
-| Hosted route CRUD and database persistence | Not implemented |
-| User authentication | Not implemented |
-| Account-owned routes | Not implemented |
-| Ride with GPS integration | Not implemented |
-| My Routes hosted management | Not implemented |
-| POI search | Not implemented |
-
----
+| Route planning, map, checkpoints, cue sheets | Implemented |
+| GPX/TCX import and GPX export | Implemented |
+| Active route autosave and My Routes | Implemented in browser |
+| Ride with GPS OAuth, route import, identity | Implemented |
+| Guest/account workspace isolation | Implemented in browser |
+| Rest stop discovery | Implemented; dedicated hosted Overpass verification not independently confirmed |
+| API rate limiting and health | Implemented |
+| Render public deployment | Accepted |
+| PostgreSQL/PostGIS infrastructure | Optional; disabled in production |
+| Server route CRUD, ownership and synchronization | Not implemented |
 
 ## 7. Future Architecture Development
 
-The following development sequence is intended to build on the existing architecture.
-
-### Phase 1 – Complete the shared domain model
-
-- Review and formalize route and checkpoint models.
-- Ensure frontend and backend use the same definitions.
-- Define validation rules for route data.
-- Establish consistent handling of route distances and speed units.
-
-### Phase 2 – Implement hosted route persistence
-
-- Implement route database entities.
-- Create database migrations.
-- Implement route CRUD API endpoints.
-- Connect the hosted repository to the API.
-- Add error handling and synchronization behaviour.
-
-### Phase 3 – Implement authentication and ownership
-
-- Add user authentication.
-- Associate routes with user accounts.
-- Enforce route ownership and authorization.
-- Implement secure account-based route access.
-
-### Phase 4 – External integrations
-
-- Implement Ride with GPS OAuth.
-- Add route import and synchronization capabilities where supported.
-- Implement Points of Interest search.
-- Complete My Routes functionality.
-
-### Phase 5 – Expand testing and reliability
-
-- Add unit tests for route calculations.
-- Add tests for checkpoint scheduling.
-- Add GPX and TCX import/export tests.
-- Add API and database integration tests.
-- Add end-to-end tests for important planning workflows.
-
----
+See [[Phase-V-Maintenance]] for proposed enhancements. Phases I–IV are closed by acceptance.
 
 ## 8. Architectural Design Goals
 
@@ -364,10 +298,4 @@ The long-term architecture should preserve the following goals:
 
 ## 9. Summary
 
-The Endurance Route Planner uses a modular npm-workspaces monorepo architecture.
-
-The Vue frontend contains the currently usable route-planning application, while the shared package provides common route definitions. The NestJS backend and PostgreSQL/PostGIS database provide the foundation for future hosted functionality.
-
-The key architectural distinction is that **Local Mode is the operational route-planning and persistence workflow**, while Hosted Mode is still under development.
-
-This separation allows the application to continue providing useful route-planning functionality while the hosted API, database persistence, authentication, and external integrations are developed incrementally.
+The accepted v1.0.0 monorepo provides a local-first planner and a public hosted application with API integrations. Browser storage remains the route persistence mechanism in both modes. See [[Architecture]] and [[Deployment]].
