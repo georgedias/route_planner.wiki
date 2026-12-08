@@ -14,6 +14,8 @@ Source: [apps/api/src/ride-with-gps](https://github.com/georgedias/route_planner
 | GET | `/routes/:id` | Route detail for import |
 | POST | `/disconnect` | Attempt revocation and clear session |
 
+## OAuth Operational Workflow
+
 ```mermaid
 sequenceDiagram
  actor Rider
@@ -30,6 +32,10 @@ sequenceDiagram
  ERP->>API: Resolve identity
  ERP->>ERP: Restore account workspace
 ```
+
+## OAuth Operational Architecture
+
+<img width="953" height="694" alt="image" src="https://github.com/user-attachments/assets/2e83a539-bafe-4db5-a807-36a40ef56fa5" />
 
 ## Ride with GPS integration configuration
 
