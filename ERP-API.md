@@ -2,6 +2,7 @@
 
 <img width="678" height="565" alt="image" src="https://github.com/user-attachments/assets/df1259a3-b45c-471f-859e-b5e38465949c" />
 
+
 ## Endpoint access classification
 
 |Endpoint | Access requirement
@@ -39,3 +40,15 @@ Runtime origin configuration validation | Improvement opportunity
 ```typescript
 WEB_ORIGIN=https://endurance-route-planner.onrender.com
 ```
+
+### API input validation and resource protection
+The NestJS application implements a global validation pipe:
+```typescript
+app.useGlobalPipes(
+  new ValidationPipe({
+    whitelist: true,
+    transform: true
+  })
+)
+```
+This provides validation and transformation for endpoints using appropriately decorated DTO classes. It does not automatically validate TypeScript interfaces at runtime.
