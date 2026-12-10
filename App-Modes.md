@@ -187,4 +187,11 @@ Vite variables are embedded into the frontend at build/startup time.
 
 See [[Deployment]] for Render and local production scripts. Both modes restore the current browser workspace; API-backed features require the API even in local mode. Never put secrets in VITE_* variables.
 
-`npm run verify` runs type checks, tests and build; `npm run test:persistence` runs persistence tests. See the [root README](https://github.com/georgedias/route_planner/blob/v1.0.1/README.md) for all commands.
+`npm run verify` runs type checks, tests and build; `npm run test:persistence` runs persistence tests. See the [root README](https://github.com/georgedias/route_planner/blob/v1.1.0/README.md) for all commands.
+
+## v1.1.0 enhancements
+
+- ERP-ENH-007: Select the application branding to open About; the footer displays the version. About provides build date, revision, operating mode and project links; close with the close button or Escape.
+- ERP-ENH-008: Miles use feet for elevation; kilometers use meters. Elevation statistics and interactive profile labels update immediately without changing canonical meter data or route geometry. Gradient remains a percentage.
+- ERP-ENH-009: Ride with GPS supports 10, 25, 50 or 100 routes per page (default 25), saved preference, search and Source/Visibility filters. Changing filters or page size resets pagination. Refresh retrieves a fresh library; eligible requests reuse bounded snapshots.
+- ERP-PERF-001: Separate framework and mapping bundles and defer Help and About loading.

@@ -265,7 +265,7 @@ Do not commit real database credentials, passwords, or other secrets to the repo
 
 ## 6. Current Implementation Status
 
-| Capability | v1.0.1 status |
+| Capability | v1.1.0 status |
 |---|---|
 | Route planning, map, checkpoints, cue sheets | Implemented |
 | GPX/TCX import and GPX export | Implemented |
@@ -273,6 +273,7 @@ Do not commit real database credentials, passwords, or other secrets to the repo
 | Ride with GPS OAuth, route import, identity | Implemented |
 | Guest/account workspace isolation | Implemented in browser |
 | Rest stop discovery | Implemented; dedicated hosted Overpass verification not independently confirmed |
+| About, build metadata, elevation units and pagination | Implemented |
 | API rate limiting and health | Implemented |
 | Render public deployment | Accepted |
 | PostgreSQL/PostGIS infrastructure | Optional; disabled in production |
@@ -298,4 +299,6 @@ The long-term architecture should preserve the following goals:
 
 ## 9. Summary
 
-The accepted v1.0.1 monorepo provides a local-first planner and a public hosted application with API integrations. Browser storage remains the route persistence mechanism in both modes. See [[Architecture]] and [[Deployment]].
+The accepted v1.1.0 monorepo provides a local-first planner and a public hosted application with API integrations. Browser storage remains the route persistence mechanism in both modes. See [[Architecture]] and [[Deployment]].
+
+New components: `apps/web/src/components/AboutDialog.vue`, `HelpPage.vue`, `utils/elevationUnits.ts`; API `src/version/version.controller.ts`; shared build coordination in `scripts/build-all.mjs`, `build-workspace.mjs`, `generate-build-metadata.mjs`.

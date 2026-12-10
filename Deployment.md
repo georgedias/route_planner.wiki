@@ -1,12 +1,12 @@
 # Deployment
 
-Accepted production: [ERP v1.0.1](https://endurance-route-planner.onrender.com/). Branch `deployment/render`; `main` synchronized after release by user report. Render Blueprint `render.yaml` specifies `0.5c-512mb` Docker compute. PostgreSQL is disabled.
+Accepted production: [ERP v1.1.0](https://endurance-route-planner.onrender.com/). Branch `deployment/render`; `main` synchronized after release by user report. Render Blueprint `render.yaml` specifies `0.5c-512mb` Docker compute. PostgreSQL is disabled.
 
 ## Public Render deployment
 
-The initial public deployment is at https://endurance-route-planner.onrender.com/ on branch `deployment/render`. The Render Dockerfile builds both workspaces with hosted mode and a same-origin `/api/v1` base URL. Keep `ERP_RENDER_HOSTED=true`, `ERP_ACCESS_MODE=public`, `NODE_ENV=production` and the existing OAuth secrets in Render. Set `WEB_ORIGIN` to the public origin, `RWGPS_RETURN_URL` to the homepage with trailing slash, and register `RWGPS_REDIRECT_URI=https://endurance-route-planner.onrender.com/api/v1/integrations/ridewithgps/callback`. Leave `DATABASE_URL` unset for database-free operation. Optional rate-limit overrides and proxy trust are documented in the [API README](https://github.com/georgedias/route_planner/blob/v1.0.1/apps/api/README.md).
+The initial public deployment is at https://endurance-route-planner.onrender.com/ on branch `deployment/render`. The Render Dockerfile builds both workspaces with hosted mode and a same-origin `/api/v1` base URL. Keep `ERP_RENDER_HOSTED=true`, `ERP_ACCESS_MODE=public`, `NODE_ENV=production` and the existing OAuth secrets in Render. Set `WEB_ORIGIN` to the public origin, `RWGPS_RETURN_URL` to the homepage with trailing slash, and register `RWGPS_REDIRECT_URI=https://endurance-route-planner.onrender.com/api/v1/integrations/ridewithgps/callback`. Leave `DATABASE_URL` unset for database-free operation. Optional rate-limit overrides and proxy trust are documented in the [API README](https://github.com/georgedias/route_planner/blob/v1.1.0/apps/api/README.md).
 
-Render uses `/healthz` for readiness. The public `/api/v1/health` returned HTTP 200 with `database: not_configured` and `postgis: null` on December 7, 2026. The corrected OpenStreetMap referrer policy was confirmed in that response. Retain MapLibre/OpenStreetMap for light use subject to the tile usage policy; consider a configurable provider such as MapTiler if traffic grows. See the [API configuration and security guidance](https://github.com/georgedias/route_planner/blob/v1.0.1/apps/api/README.md) and [frontend workspace guidance](https://github.com/georgedias/route_planner/blob/v1.0.1/apps/web/README.md). The five multi-user production acceptance checks and four profile UI refinement checks passed by user report on December 7, 2026.
+Render uses `/healthz` for readiness. The public `/api/v1/health` returned HTTP 200 with `database: not_configured` and `postgis: null` on December 7, 2026. The corrected OpenStreetMap referrer policy was confirmed in that response. Retain MapLibre/OpenStreetMap for light use subject to the tile usage policy; consider a configurable provider such as MapTiler if traffic grows. See the [API configuration and security guidance](https://github.com/georgedias/route_planner/blob/v1.1.0/apps/api/README.md) and [frontend workspace guidance](https://github.com/georgedias/route_planner/blob/v1.1.0/apps/web/README.md). The five multi-user production acceptance checks and four profile UI refinement checks passed by user report on December 7, 2026.
 
 ### Deploy or update on Render
 
@@ -27,7 +27,7 @@ All five production acceptance checks passed by user report on December 7, 2026:
 
 Render serves the built frontend and API on one HTTPS origin when `ERP_RENDER_HOSTED=true`. `ERP_ACCESS_MODE=public` permits anonymous planner access; private mode (the runtime default) requires `ERP_ACCESS_USER` and `ERP_ACCESS_PASSWORD` (at least 24 characters). Ride with GPS routes still require individual OAuth authorization. `/healthz` is the generic hosted readiness probe; `/api/v1/health` reports database status. The database-free response is HTTP 200 with `database: not_configured` and `postgis: null`. The hosted referrer policy is `strict-origin-when-cross-origin` for OpenStreetMap tiles.
 
-This is not a general-purpose multi-tenant route-storage API. Browser workspaces are not server-enforced access control. Keep secrets secure and review proxy trust, database TLS, backups, migrations and operational controls as applicable. See [Render deployment](https://github.com/georgedias/route_planner/blob/v1.0.1/README.md#public-render-deployment) and [frontend workspace guidance](https://github.com/georgedias/route_planner/blob/v1.0.1/apps/web/README.md#guest-and-connected-workspaces).
+This is not a general-purpose multi-tenant route-storage API. Browser workspaces are not server-enforced access control. Keep secrets secure and review proxy trust, database TLS, backups, migrations and operational controls as applicable. See [Render deployment](https://github.com/georgedias/route_planner/blob/v1.1.0/README.md#public-render-deployment) and [frontend workspace guidance](https://github.com/georgedias/route_planner/blob/v1.1.0/apps/web/README.md#guest-and-connected-workspaces).
 
 ## Optional managed PostgreSQL on Render
 
@@ -53,4 +53,24 @@ Verify the intended deployed commit and homepage. Do not change OAuth secrets or
 
 ## v1.0.1 production acceptance
 
-On December 10, 2026, v1.0.1 was accepted as the official production baseline by user report: all six regression/deployment checks, eight production smoke checks and eight release publication checks passed. Both npm audits reported zero vulnerabilities. This does not establish container vulnerability status. The verified production commit was tagged and the stable GitHub release published; v1.0.0 remains preserved. No independent live verification is claimed.
+On December 10, 2026, v1.0.1 was accepted as the then-current production baseline by user report: all six regression/deployment checks, eight production smoke checks and eight release publication checks passed. Both npm audits reported zero vulnerabilities. This does not establish container vulnerability status. The verified production commit was tagged and the stable GitHub release published; v1.0.0 remains preserved. No independent live verification is claimed.
+
+## v1.1.0 release verification
+
+The stable release was published on December 10, 2026. Production commit: `998bd3c331150b655b8e2ecf099c52a9f0580c19`; build timestamp: `2026-12-10T20:03:05.027Z`; API environment: `hosted`. The production health and version endpoints returned HTTP 200 with the expected revision. The release tag identifies the deployed commit, not the main merge commit. The previous v1.0.0 and v1.0.1 tags remain preserved by acceptance.
+
+Verification: 175/175 automated tests passed; 38/38 release requirements passed or accepted by disposition; 16/16 UI checks and 28/28 production smoke checks accepted. Dependency audits and the single Render deployment were accepted by the maintainer. No new database or infrastructure was introduced. Browser workflows and release publication are maintainer-confirmed.
+
+### Performance dispositions
+
+| Metric | v1.0.1 | v1.1.0 |
+|---|---:|---:|
+| Main application JS (kB) | 1157.37 | 113.38 |
+| Comparable eager JS gzip (kB) | 317.95 | 315.40 |
+| Observed frontend build (s) | 6.08 | 3.02 |
+
+Framework and MapLibre bundles are separated; Help and About are deferred. The main chunk reduction of 90.20% is not a total download reduction. The 0.80% compressed eager JS reduction falls short of the 15% objective; total generated assets increased approximately 0.58% using rounded build output. Both deviations are accepted. The MapLibre chunk warning remains. Startup median was 100 ms in both small samples; no controlled startup or map-rendering benchmark is claimed.
+
+[Official v1.1.0 release](https://github.com/georgedias/route_planner/releases/tag/v1.1.0)
+
+The root build generates shared metadata for both workspaces; Render supplies the Git revision through the Docker build argument. Verify `/api/v1/version` against the deployed commit.

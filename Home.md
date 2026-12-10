@@ -1,8 +1,8 @@
 # Endurance Route Planner – User Guide
 
-**v1.0.1 — Security Maintenance Release (December 10, 2026).** Phases I–IV are accepted; Phase V security release acceptance is complete and documentation closeout is underway.
+**v1.1.0 — Consolidated Performance and Functional Enhancements (December 10, 2026).** Stable production release; Phase V-D documentation closeout underway.
 
-[Open ERP](https://endurance-route-planner.onrender.com/) · [Release v1.0.1](https://github.com/georgedias/route_planner/releases/tag/v1.0.1) · [[Deployment]] · [[Phase-V-Maintenance]]
+[Open ERP](https://endurance-route-planner.onrender.com/) · [Release v1.1.0](https://github.com/georgedias/route_planner/releases/tag/v1.1.0) · [[Deployment]] · [[Phase-V-Maintenance]]
 
 ## 1. Introduction
 
@@ -364,7 +364,7 @@ With the API running, search mapped places near the route using supported catego
 
 ## 10. Future development
 
-Server-side route storage, cross-device synchronization, configurable map providers and performance improvements are proposed Phase V work. See [[Phase-V-Maintenance]].
+Server-side route storage, cross-device synchronization, configurable map providers are proposed Phase V work. See [[Phase-V-Maintenance]].
 
 ## 11. Planning Recommendations
 
@@ -424,3 +424,10 @@ The Endurance Route Planner is intended to assist with route preparation, pacing
 It is not a substitute for navigation equipment, official event information, route verification, or the rider's own judgement.
 
 Always verify route details, checkpoint locations, event cut-off times, road conditions, and safety requirements before starting a ride.
+
+## v1.1.0 enhancements
+
+- ERP-ENH-007: Select the application branding to open About; the footer displays the version. About provides build date, revision, operating mode and project links; close with the close button or Escape.
+- ERP-ENH-008: Miles use feet for elevation; kilometers use meters. Elevation statistics and interactive profile labels update immediately without changing canonical meter data or route geometry. Gradient remains a percentage.
+- ERP-ENH-009: Ride with GPS supports 10, 25, 50 or 100 routes per page (default 25), saved preference, search and Source/Visibility filters. Changing filters or page size resets pagination. Refresh retrieves a fresh library; eligible requests reuse bounded snapshots.
+- ERP-PERF-001: Separate framework and mapping bundles and defer Help and About loading.

@@ -1,4 +1,4 @@
-**ERP v1.0.1**
+**ERP v1.1.0**
 
 - [[Home|Home]]
 - [[App Modes|App-Modes]]
@@ -11,4 +11,6 @@
 - [[Deployment]]
 - [[Phase V Maintenance|Phase-V-Maintenance]]
 
-[Production ERP](https://endurance-route-planner.onrender.com/) · [Release](https://github.com/georgedias/route_planner/releases/tag/v1.0.1)
+[Production ERP](https://endurance-route-planner.onrender.com/) · [Release](https://github.com/georgedias/route_planner/releases/tag/v1.1.0)
+
+- [[ERP-v1.1.0-API-Addendum]]

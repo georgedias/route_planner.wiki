@@ -1,8 +1,8 @@
 # Ride with GPS OAuth
 
-ERP v1.0.1 uses one server-side registered OAuth application; each rider authorizes their own account. The integration is import-only.
+ERP v1.1.0 uses one server-side registered OAuth application; each rider authorizes their own account. The integration is import-only.
 
-Source: [apps/api/src/ride-with-gps](https://github.com/georgedias/route_planner/blob/v1.0.1/apps/api/src/ride-with-gps) (module, controller and service), and frontend `rideWithGpsClient.ts`, `rideWithGps.ts`, `rideWithGpsImport.ts`, `workspace.ts` and `App.vue`.
+Source: [apps/api/src/ride-with-gps](https://github.com/georgedias/route_planner/blob/v1.1.0/apps/api/src/ride-with-gps) (module, controller and service), and frontend `rideWithGpsClient.ts`, `rideWithGps.ts`, `rideWithGpsImport.ts`, `workspace.ts` and `App.vue`.
 
 | Method | Endpoint (under `/api/v1/integrations/ridewithgps`) | Purpose |
 |---|---|---|
@@ -61,7 +61,7 @@ The API handles OAuth token exchange and read-only route listing/detail retrieva
 
 ### Route library and security hardening
 
-`GET /api/v1/integrations/ridewithgps/routes` accepts `page`, `search`, `source` (`all`, `account`, `pinned`) and `visibility` (`all` or a provider visibility value). The service combines `/api/v1/routes.json` and `/api/v1/collections/pinned.json`, excludes activities, deduplicates by route ID, filters and sorts before returning pages of 100. Metadata includes pagination, warnings and visibility options. Account retrieval is bounded to 1,000 records; warnings indicate incomplete retrieval. `GET /api/v1/integrations/ridewithgps/routes/:id` retrieves an authorized route for import, including direct URL/ID imports. No general collection browsing is implemented.
+`GET /api/v1/integrations/ridewithgps/routes` accepts `page`, `search`, `source` (`all`, `account`, `pinned`) and `visibility` (`all` or a provider visibility value). The service combines `/api/v1/routes.json` and `/api/v1/collections/pinned.json`, excludes activities, deduplicates by route ID, filters and sorts before returning pages of 10, 25, 50 or 100 (legacy default 100 when pageSize is omitted). Metadata includes pagination, warnings and visibility options. Account retrieval is bounded to 1,000 records; warnings indicate incomplete retrieval. `GET /api/v1/integrations/ridewithgps/routes/:id` retrieves an authorized route for import, including direct URL/ID imports. No general collection browsing is implemented.
 
 OAuth state expires after ten minutes; encrypted sessions have a server-enforced 30-day maximum. Upstream requests are bounded by timeouts. Disconnect requires a trusted Origin and `x-erp-request: 1`; the response distinguishes local disconnection from confirmed revocation. Production cookies use Secure, HttpOnly and SameSite=Lax. Prefer same-origin deployment or compatible same-site HTTPS domains; cross-site cookie behavior remains a deployment acceptance requirement. Both secrets must be independent base64-encoded 32-byte values. OAuth configuration is required when using the integration, not for basic API startup.
 
@@ -89,3 +89,9 @@ For example, to increase only the route-library limit, set `ERP_RATE_ROUTES_PER_
 ## Import workflow
 
 Browse account or pinned routes, or import by supported route URL/ID. Provider data is converted into GPX and passed through the existing import workflow; the map fits the imported route and autosave persists it in the current workspace. No provider writes or synchronization. See [[Routes-Storage-Architecture]].
+
+## v1.1.0 API additions
+
+`GET /api/v1/version` returns HTTP 200 with `Cache-Control: no-store`. Fields: `name`, `version`, `buildDate` (UTC ISO timestamp or null), `commit` (Git revision or null), and `environment` (`hosted`, `production`, or `local`). The deployed v1.1.0 response identifies environment `hosted`, revision `998bd3c331150b655b8e2ecf099c52a9f0580c19` and build date `2026-12-10T20:03:05.027Z`. No secrets are included.
+
+Route library requests may specify `pageSize=10|25|50|100` and `refresh=0|1`; invalid options return 400. Omitting pageSize retains legacy 100-route pages. The UI explicitly requests 25 by default. Example: `GET /api/v1/integrations/ridewithgps/routes?page=1&pageSize=25&source=all&visibility=all`. Authentication remains required; unauthenticated requests return 401. Eligible explicit-page-size requests use in-memory snapshots scoped to session, verified account and source, with 60-second TTL, up to 20 snapshots and 512 KiB serialized data per snapshot. Identity is validated before reuse. Refresh bypasses completed snapshots; identical in-flight retrievals may coalesce. Disconnect and authorization failures invalidate relevant snapshots; incomplete retrievals retain warnings and are not cached as complete. This is not durable route storage or a distributed cache.

@@ -1,6 +1,6 @@
 # Routes Storage Architecture
 
-ERP v1.0.1 uses browser persistence in both Local and Hosted modes. The account ID identifies a storage namespace, not a server-side route owner.
+ERP v1.1.0 uses browser persistence in both Local and Hosted modes. The account ID identifies a storage namespace, not a server-side route owner.
 
 ```mermaid
 flowchart TD
@@ -27,3 +27,5 @@ At startup ERP attempts to resolve account identity before restoring the workspa
 ## Future server storage
 
 `hostedRouteRepository.ts` is a placeholder. Database infrastructure and schema do not provide working route CRUD, server-enforced ownership or cross-device sync. These are proposed Phase V enhancements; do not assume a cloud backup exists. Export GPX for portability.
+
+The RWGPS library snapshot cache is transient server memory, not server-side saved route persistence or cross-device synchronization.
