@@ -1,6 +1,6 @@
 # Routes Storage Architecture
 
-ERP v1.0.0 uses browser persistence in both Local and Hosted modes. The account ID identifies a storage namespace, not a server-side route owner.
+ERP v1.0.1 uses browser persistence in both Local and Hosted modes. The account ID identifies a storage namespace, not a server-side route owner.
 
 ```mermaid
 flowchart TD

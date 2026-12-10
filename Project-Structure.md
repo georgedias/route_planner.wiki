@@ -265,7 +265,7 @@ Do not commit real database credentials, passwords, or other secrets to the repo
 
 ## 6. Current Implementation Status
 
-| Capability | v1.0.0 status |
+| Capability | v1.0.1 status |
 |---|---|
 | Route planning, map, checkpoints, cue sheets | Implemented |
 | GPX/TCX import and GPX export | Implemented |
@@ -298,4 +298,4 @@ The long-term architecture should preserve the following goals:
 
 ## 9. Summary
 
-The accepted v1.0.0 monorepo provides a local-first planner and a public hosted application with API integrations. Browser storage remains the route persistence mechanism in both modes. See [[Architecture]] and [[Deployment]].
+The accepted v1.0.1 monorepo provides a local-first planner and a public hosted application with API integrations. Browser storage remains the route persistence mechanism in both modes. See [[Architecture]] and [[Deployment]].

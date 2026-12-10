@@ -79,4 +79,4 @@ The updated calculations are reflected in the route planner and checkpoint infor
 
 ### Checkpoint Creation Workflow
 
-Open the editor from a sidebar action, route click or discovered rest stop. Enter name, distance, segment speed and stop duration. Map-created checkpoints can change type except to Finish. Validate distance and proximity; on conflict choose Cancel, Edit Location or Replace Existing Checkpoint. Finish is protected and replacement is blocked for multiple conflicts. Confirm to update the schedule and autosave. See [[Home]] and the [frontend README](https://github.com/georgedias/route_planner/blob/v1.0.0/apps/web/README.md).
+Open the editor from a sidebar action, route click or discovered rest stop. Enter name, distance, segment speed and stop duration. Map-created checkpoints can change type except to Finish. Validate distance and proximity; on conflict choose Cancel, Edit Location or Replace Existing Checkpoint. Finish is protected and replacement is blocked for multiple conflicts. Confirm to update the schedule and autosave. See [[Home]] and the [frontend README](https://github.com/georgedias/route_planner/blob/v1.0.1/apps/web/README.md).

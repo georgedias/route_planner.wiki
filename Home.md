@@ -1,8 +1,8 @@
 # Endurance Route Planner – User Guide
 
-**v1.0.0 — Initial Public Cloud Release (December 7, 2026).** Phases I–IV are accepted; Phase V is active.
+**v1.0.1 — Security Maintenance Release (December 10, 2026).** Phases I–IV are accepted; Phase V security release acceptance is complete and documentation closeout is underway.
 
-[Open ERP](https://endurance-route-planner.onrender.com/) · [Release v1.0.0](https://github.com/georgedias/route_planner/releases/tag/v1.0.0) · [[Deployment]] · [[Phase-V-Maintenance]]
+[Open ERP](https://endurance-route-planner.onrender.com/) · [Release v1.0.1](https://github.com/georgedias/route_planner/releases/tag/v1.0.1) · [[Deployment]] · [[Phase-V-Maintenance]]
 
 ## 1. Introduction
 

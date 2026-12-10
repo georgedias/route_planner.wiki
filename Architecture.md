@@ -209,3 +209,7 @@ The API implements Ride with GPS OAuth, identity, route list/detail and disconne
 ## 8. HTTP Integration Testing Architecture
 
 The Node test scripts exercise backend, HTTP integration, frontend validation/workflow, route-store integration and persistence. `npm run verify` combines type checking, tests and build. The 157-test passing result belongs to the accepted Phase III baseline, not a new full v1.0.0 test run. The release build and production checks passed by user report. See [[Phase-V-Maintenance]].
+
+## Security maintenance baseline
+
+On December 10, 2026, v1.0.1 was accepted as the official production baseline by user report: all six regression/deployment checks, eight production smoke checks and eight release publication checks passed. Both npm audits reported zero vulnerabilities. This does not establish container vulnerability status. The verified production commit was tagged and the stable GitHub release published; v1.0.0 remains preserved. No independent live verification is claimed. See [[Phase-V-Maintenance]] for remaining security work.

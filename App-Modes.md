@@ -187,4 +187,4 @@ Vite variables are embedded into the frontend at build/startup time.
 
 See [[Deployment]] for Render and local production scripts. Both modes restore the current browser workspace; API-backed features require the API even in local mode. Never put secrets in VITE_* variables.
 
-`npm run verify` runs type checks, tests and build; `npm run test:persistence` runs persistence tests. See the [root README](https://github.com/georgedias/route_planner/blob/v1.0.0/README.md) for all commands.
+`npm run verify` runs type checks, tests and build; `npm run test:persistence` runs persistence tests. See the [root README](https://github.com/georgedias/route_planner/blob/v1.0.1/README.md) for all commands.

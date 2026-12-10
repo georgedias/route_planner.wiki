@@ -1,26 +1,55 @@
 # Phase V — Maintenance and enhancements
 
-ERP v1.0.0 was accepted December 7, 2026 by user report: all six release checks, five multi-user production checks and four profile UI checks passed. Phases I–IV are closed. The merge of deployment/render into main was subsequently reported complete. No independent live release or billing verification is claimed.
+On December 10, 2026, v1.0.1 was accepted as the official production baseline by user report: all six regression/deployment checks, eight production smoke checks and eight release publication checks passed. Both npm audits reported zero vulnerabilities. This does not establish container vulnerability status. The verified production commit was tagged and the stable GitHub release published; v1.0.0 remains preserved. No independent live verification is claimed.
 
-| Workstream | Proposed scope |
+Phases I–IV remain closed. The initial v1.0.0 public release was accepted December 7, 2026. The earlier Phase III baseline passed 157 tests; this is not a v1.0.1 test count.
+
+| Workstream | Status |
 |---|---|
-| V-A | Availability, logs, resource utilization and hosting cost |
-| V-B | Defects and corrective maintenance |
-| V-C | Security, dependency and proxy/rate-limit review |
-| V-D | Frontend bundle optimization (ERP-PERF-001) |
+| V-A | Initial monitoring activities accepted; ongoing |
+| V-B | Initial issue management accepted; ongoing |
+| V-C | Security implementation and release accepted; documentation closeout pending |
+| V-D | Next: performance assessment and consolidated v1.1.0 |
 | V-E | Configurable map providers (ERP-ENH-001) |
-| V-F | Server persistence and cross-device synchronization |
-| V-G | UX enhancements, duplicate route prevention |
-| V-H | Branch and release management |
+| V-F | Server persistence and cross-device sync (ERP-ENH-002/003) |
+| V-G | UX and duplicate prevention (ERP-ENH-004) |
+| V-H | Ongoing release management |
 
-These are proposed workstreams, not approved feature implementations. Keep the database disabled until needed. Monitor health periodically, review logs and resource use weekly, and billing monthly. No automated monitor is configured by this documentation update.
+## Security disposition
+
+| Identifier | Activity | Disposition |
+|---|---|---|
+| ERP-SEC-001 | OAuth PKCE support | Open |
+| ERP-SEC-002 | Stateless session revocation | Accepted residual risk |
+| ERP-SEC-003 | Disconnect and session cleanup | Resolved |
+| ERP-SEC-004 | HTTP headers | Partial; CSP and HSTS ownership remain |
+| ERP-SEC-005 | Trusted origins | Resolved |
+| ERP-SEC-006 | Overpass response safeguards | Resolved |
+| ERP-SEC-007 | Log sanitization | Resolved |
+| ERP-SEC-008 | Container vulnerability scanning | Open |
+| ERP-SEC-009 | Database TLS verification | Deferred to V-F before activation |
+| ERP-SEC-010 | Request body limits | Resolved |
+| ERP-ENH-005 | Rate limiting and proxy trust | Partial; topology validation remains |
+
+Five resolved, two partial, two open, one accepted residual risk and one deferred. Security maintenance continues. Keep the database disabled until approved.
+
+## Operations
+
+[System Status](https://stats.uptimerobot.com/Jokvybmb5b): three five-minute availability monitors accepted December 8, 2026. Review resources, logs and issues weekly, OAuth monthly and after changes, and credential security quarterly. Availability monitors do not exercise authenticated workflows. ERP-ENH-006 is closed.
+
+## Approved next release
+
+| Identifier | Approved v1.1.0 scope |
+|---|---|
+| ERP-PERF-001 | Frontend bundle optimization; targets after baseline assessment |
+| ERP-ENH-007 | About dialog, build metadata and API version endpoint |
+| ERP-ENH-008 | Elevation units synchronized with distance units (mi/ft, km/m) |
+| ERP-ENH-009 | Ride with GPS page sizes 10, 25, 50, 100; default 25 |
+
+All 28 functional enhancement acceptance criteria remain approved. Implementation follows V-C documentation acceptance and V-D baseline assessment. Plan one consolidated implementation, regression cycle and production deployment, subject to defect correction. Provider pagination capabilities must be assessed before implementation. These features are not yet released.
 
 ## Release management
 
-Develop from `main` on feature/fix branches, perform targeted verification, merge accepted changes to `main`, then promote to `deployment/render`. Preserve tag `v1.0.0`. Use patch versions for fixes, minor versions for backward-compatible features and major versions for incompatible changes. Keep the three repository READMEs current.
+Develop from `main`, verify changes, merge accepted changes to `main` and promote application releases to `deployment/render`. Preserve v1.0.0 and v1.0.1 tags. Documentation-only changes need not trigger a Render deployment. Use semantic versioning and keep the three repository READMEs current.
 
-## Verification history
-
-The accepted Phase III baseline had 157 passing automated tests. Some verification activities were closed by user acceptance rather than independent execution. The v1.0.0 build, deployment and publication were accepted by user report; do not attribute the earlier full test result to the release. Future changes require proportionate verification, not reopening completed phases.
-
-[Official release](https://github.com/georgedias/route_planner/releases/tag/v1.0.0) · [Repository README](https://github.com/georgedias/route_planner/blob/v1.0.0/README.md)
+[Official release](https://github.com/georgedias/route_planner/releases/tag/v1.0.1) · [Repository README](https://github.com/georgedias/route_planner/blob/main/README.md)

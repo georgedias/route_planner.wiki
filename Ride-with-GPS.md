@@ -1,8 +1,8 @@
 # Ride with GPS OAuth
 
-ERP v1.0.0 uses one server-side registered OAuth application; each rider authorizes their own account. The integration is import-only.
+ERP v1.0.1 uses one server-side registered OAuth application; each rider authorizes their own account. The integration is import-only.
 
-Source: [apps/api/src/ride-with-gps](https://github.com/georgedias/route_planner/blob/v1.0.0/apps/api/src/ride-with-gps) (module, controller and service), and frontend `rideWithGpsClient.ts`, `rideWithGps.ts`, `rideWithGpsImport.ts`, `workspace.ts` and `App.vue`.
+Source: [apps/api/src/ride-with-gps](https://github.com/georgedias/route_planner/blob/v1.0.1/apps/api/src/ride-with-gps) (module, controller and service), and frontend `rideWithGpsClient.ts`, `rideWithGps.ts`, `rideWithGpsImport.ts`, `workspace.ts` and `App.vue`.
 
 | Method | Endpoint (under `/api/v1/integrations/ridewithgps`) | Purpose |
 |---|---|---|
