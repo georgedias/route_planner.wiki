@@ -12,5 +12,3 @@
 - [[ERP Evolutionary Process|ERP-Evolutionary-Process]]
 
 [Production ERP](https://endurance-route-planner.onrender.com/) · [Release](https://github.com/georgedias/route_planner/releases/tag/v1.1.0)
-
-- [[ERP-v1.1.0-API-Addendum]]
