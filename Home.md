@@ -2,7 +2,7 @@
 
 **v1.1.0 — Consolidated Performance and Functional Enhancements (December 10, 2026).** Stable production release; Phase V-D documentation closeout underway.
 
-[Open ERP](https://endurance-route-planner.onrender.com/) · [Release v1.1.0](https://github.com/georgedias/route_planner/releases/tag/v1.1.0) · [[Deployment]] · [[Phase-V-Maintenance]]
+[Open ERP](https://endurance-route-planner.onrender.com/) · [Release v1.1.0](https://github.com/georgedias/route_planner/releases/tag/v1.1.0) · [[Deployment]] · [[ERP-Evolutionary-Process]]
 
 ## 1. Introduction
 
