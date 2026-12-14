@@ -21,15 +21,18 @@ flowchart TB
 
 Core calculations and persistence remain frontend responsibilities. The API is not a cloud route repository. Shared models, canonical km/km/h units, separation of concerns and local-first planning remain architectural principles.
 
-## 2. Development and Production
+## 2. Current Deployed Architecture
+<img width="734" height="748" alt="image" src="https://github.com/user-attachments/assets/37d66cec-2eba-4f72-8759-4261e5d119f3" />
+
+## 3. Development and Production
 
 Development uses Vite and NestJS separately; the Vite proxy forwards `/api/v1` to the API. Render Docker builds both workspaces and NestJS serves the frontend and API on one HTTPS origin.
 
-## 3. Hosted Mode
+## 4. Hosted Mode
 
 Public access permits anonymous planning. Individual Ride with GPS authorization enables import and identity-based browser workspaces. Database infrastructure is optional. See [[Deployment]].
 
-## 4. Frontend Architecture
+## 5. Frontend Architecture
 
 
 
@@ -37,7 +40,7 @@ The frontend is built using Vue 3 and TypeScript.
 
 It is responsible for the user interface, route planning, map visualization, checkpoint management, schedule calculations, file operations, and local persistence.
 
-### 4.1 Application interface
+### 5.1 Application interface
 
 `App.vue` is the main application component.
 
@@ -50,7 +53,7 @@ It provides the application shell and navigation between the main application ar
 
 The Route Planner is kept mounted while navigating to Settings or Help so that the map and planner state are not unnecessarily destroyed and recreated.
 
-### 4.2 State management
+### 5.2 State management
 
 Pinia provides centralized application state management.
 
@@ -82,7 +85,7 @@ Responsible for user-configurable application preferences, including:
 
 Settings are persisted in browser local storage.
 
-### 4.3 Map visualization
+### 5.3 Map visualization
 
 MapLibre provides the interactive map.
 
@@ -92,7 +95,7 @@ Turf provides geospatial calculation functionality used by the route-planning im
 
 The map is a visualization and planning component. It does not provide live GPS tracking or turn-by-turn navigation.
 
-### 4.4 Route calculations
+### 5.4 Route calculations
 
 Route calculations are driven by the route data and planning values maintained by the route store.
 
@@ -108,7 +111,7 @@ When a relevant input changes, the application updates the estimated schedule.
 
 The calculations are planning estimates rather than guaranteed riding times.
 
-### 4.5 Route file handling
+### 5.5 Route file handling
 
 `services/routeFiles.ts` handles GPX and TCX file operations.
 
@@ -124,11 +127,11 @@ Imported route geometry is used as the basis for subsequent planning.
 
 ---
 
-## 5. Persistence Architecture
+## 6. Persistence Architecture
 
 At startup the frontend resolves the authenticated account, selects a scoped LocalRouteRepository, restores the active route, and installs autosave before mounting. IndexedDB is preferred with localStorage fallback and a pending-write journal. Guest storage retains its original keys. Account storage is separate by provider ID. Settings are browser-wide. HostedRouteRepository is a placeholder, not a working server repository. See [[Routes-Storage-Architecture]].
 
-## 6. Shared Package Architecture
+## 7. Shared Package Architecture
 
 `packages/shared` contains TypeScript definitions used by both the frontend and backend.
 
@@ -157,17 +160,17 @@ Future shared domain models can be added as the backend implementation grows.
 
 ---
 
-## 7. Backend Architecture
+## 8. Backend Architecture
 
 The backend is built using NestJS.
 
 It provides the foundation for future hosted functionality and database-backed operations.
 
-### 7.1 API entry point
+### 8.1 API entry point
 
 `apps/api/src/main.ts` starts the NestJS application.
 
-### 7.2 Root application module
+### 8.2 Root application module
 
 `apps/api/src/app.module.ts` configures the root application module.
 
@@ -182,7 +185,7 @@ The current configuration includes:
 
 Schema synchronization is disabled (`synchronize: false`) to avoid automatically modifying the database schema at application startup.
 
-### 7.3 Health endpoint
+### 8.3 Health endpoint
 
 The health module provides an API health endpoint.
 
@@ -190,7 +193,7 @@ The API uses the `/api/v1` route prefix.
 
 The health endpoint can be used to verify API availability and database connectivity.
 
-### 7.4 Database
+### 8.4 Database
 
 The backend is designed to use:
 
@@ -202,7 +205,7 @@ PostGIS provides spatial database functionality that can support future geograph
 
 The database is managed locally using Docker Compose.
 
-### 7.5 Integrations and limitations
+### 8.5 Integrations and limitations
 
 The API implements Ride with GPS OAuth, identity, route list/detail and disconnect, plus Overpass rest stop discovery and configurable rate limiting. See [[Ride-with-GPS]] and [[Deployment]]. Hosted route CRUD, server-enforced route ownership, cross-device synchronization and general ERP account authentication remain unimplemented.
 
