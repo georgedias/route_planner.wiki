@@ -15,8 +15,31 @@ This release introduces consolidated performance improvements, enhanced applicat
 ### Operations Monitor
 The ERP application [System Status](https://stats.uptimerobot.com/Jokvybmb5b) can now be monitor, where the Application, API, and Documentations hosted capabilities are verified to be operational.
 
+### API Additions
 
+See [[ERP-API]] for existing API documentation.
 
+#### Version
+The following endpoint was added: `GET /api/v1/version` returns HTTP 200 with: `Cache-Control: no-store`. 
+
+Fields: 
+  `name`, `version`, `buildDate` (UTC ISO timestamp or null), `commit` (Git revision or null), and `environment` (`hosted`, `production`, or `local`). 
+
+#### Ride with GPS (modifications)
+Route library requests may specify `pageSize=10|25|50|100` and `refresh=0|1`
+
+Invalid options return 400. Omitting pageSize retains legacy 100-route pages. The UI explicitly requests 25 by default.
+
+Example: `GET /api/v1/integrations/ridewithgps/routes?page=1&pageSize=25&source=all&visibility=all`.
+
+* Authentication remains required; unauthenticated requests return 401.
+* Eligible explicit-page-size requests use in-memory snapshots scoped to session, verified account and source, with 60-second TTL, up to 20 snapshots and 512 KiB serialized data per snapshot.
+* Identity is validated before reuse.
+* Refresh bypasses completed snapshots; identical in-flight retrievals may coalesce.
+* Disconnect and authorization failures invalidate relevant snapshots; incomplete retrievals retain warnings and are not cached as complete.
+* This is not durable route storage or a distributed cache.
+
+---
 
 ## Release management
 
