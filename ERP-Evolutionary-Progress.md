@@ -2,7 +2,7 @@ The Endurance Route Planner (ERP) releases process and progress is documented he
 
 ## [v1.0.0 - Initial Release](https://github.com/georgedias/route_planner/releases#release-v1.0.0)
 
-ERP initial release provides the base capabilities [see release notes]()
+ERP initial release provides the base capabilities [see release notes](https://github.com/georgedias/route_planner/releases/tag/v1.0.0)
 
 ## [v1.0.1 — Security Maintenance Release](https://github.com/georgedias/route_planner/releases#release-v1.0.1)
 
@@ -41,6 +41,12 @@ Example: `GET /api/v1/integrations/ridewithgps/routes?page=1&pageSize=25&source=
 
 ---
 
+## [v1.2.0 — Consolidated Enhancements](https://github.com/georgedias/route_planner/releases/tag/v1.2.0)
+
+Released in December 2026 and deployed to Render on December 17. Adds checkpoint-driven route modification, occurrence-aware anchors, live HeiGIT cycling routing, comparative distances, preview, durable Apply/Undo, collapsible elevation profile, searchable Help and optional privacy-oriented Cloudflare Web Analytics. See [[Route-Modification]], [[Web-Analytics-and-Privacy]] and [[Deployment]].
+
+Implementation history: [Issue #4](https://github.com/georgedias/route_planner/issues/4), [PR #7](https://github.com/georgedias/route_planner/pull/7), [Issue #8](https://github.com/georgedias/route_planner/issues/8), [PR #9](https://github.com/georgedias/route_planner/pull/9). The maintainer reported 284 automated tests passing before release; production integration acceptance is recorded separately. Test counts are not code coverage.
+
 ## Release management
 
-Develop from `main`; promote approved application releases to `deployment/render`. Preserve all three stable tags. Documentation-only changes remain separate from production deployment.
+Develop from `main`; promote approved application releases to `deployment/render`. Preserve existing stable tags, including v1.2.0. The v1.2.0 release tag identifies the main release commit; the deployment merge has identical source content. Documentation-only changes remain separate from production deployment.

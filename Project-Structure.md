@@ -265,7 +265,7 @@ Do not commit real database credentials, passwords, or other secrets to the repo
 
 ## 6. Current Implementation Status
 
-| Capability | v1.1.0 status |
+| Capability | v1.2.0 status |
 |---|---|
 | Route planning, map, checkpoints, cue sheets | Implemented |
 | GPX/TCX import and GPX export | Implemented |
@@ -275,13 +275,17 @@ Do not commit real database credentials, passwords, or other secrets to the repo
 | Rest stop discovery | Implemented; dedicated hosted Overpass verification not independently confirmed |
 | About, build metadata, elevation units and pagination | Implemented |
 | API rate limiting and health | Implemented |
+| Checkpoint-driven route modification and production cycling routing | Implemented and production accepted |
+| Durable Apply/Undo and collapsible elevation | Implemented |
+| Searchable Help | Implemented |
+| Optional Cloudflare analytics | Implemented and production reporting accepted |
 | Render public deployment | Accepted |
 | PostgreSQL/PostGIS infrastructure | Optional; disabled in production |
 | Server route CRUD, ownership and synchronization | Not implemented |
 
 ## 7. Future Architecture Development
 
-See [[Phase-V-Maintenance]] for proposed enhancements. Phases I–IV are closed by acceptance.
+See [[ERP-Evolutionary-Progress]] and the [issue tracker](https://github.com/georgedias/route_planner/issues) for future enhancements.
 
 ## 8. Architectural Design Goals
 
@@ -299,6 +303,20 @@ The long-term architecture should preserve the following goals:
 
 ## 9. Summary
 
-The accepted v1.1.0 monorepo provides a local-first planner and a public hosted application with API integrations. Browser storage remains the route persistence mechanism in both modes. See [[Architecture]] and [[Deployment]].
+The accepted v1.2.0 monorepo provides a local-first planner and a public hosted application with API integrations. Browser storage remains the route persistence mechanism in both modes. See [[Architecture]] and [[Deployment]].
 
 New components: `apps/web/src/components/AboutDialog.vue`, `HelpPage.vue`, `utils/elevationUnits.ts`; API `src/version/version.controller.ts`; shared build coordination in `scripts/build-all.mjs`, `build-workspace.mjs`, `generate-build-metadata.mjs`.
+
+## v1.2.0 implementation locations
+
+| Path | Responsibility |
+|---|---|
+| `apps/api/src/routing/ors.ts` | Provider request, validation and error handling |
+| `apps/api/src/routing/routing.controller.ts` | Routing API |
+| `apps/web/src/services/productionRouting.ts` | Production leg adapter and normalization |
+| `apps/web/src/services/routeUpdateService.ts` | Route update domain operations |
+| `apps/web/src/help/helpTopics.ts` | Searchable Help content |
+| `apps/web/src/services/webAnalytics.ts` | Optional analytics initializer |
+| `deployment/render/Dockerfile` | Hosted build/runtime and analytics build arguments |
+
+See [[Route-Modification]], [[Web-Analytics-and-Privacy]] and [[App-Modes]] for configuration. Routing credentials are backend-only.

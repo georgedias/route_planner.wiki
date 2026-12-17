@@ -1,6 +1,6 @@
 # Routes Storage Architecture
 
-ERP v1.1.0 uses browser persistence in both Local and Hosted modes. The account ID identifies a storage namespace, not a server-side route owner.
+ERP v1.2.0 uses browser persistence in both Local and Hosted modes. The account ID identifies a storage namespace, not a server-side route owner.
 
 ```mermaid
 flowchart TD
@@ -26,6 +26,10 @@ At startup ERP attempts to resolve account identity before restoring the workspa
 
 ## Future server storage
 
-`hostedRouteRepository.ts` is a placeholder. Database infrastructure and schema do not provide working route CRUD, server-enforced ownership or cross-device sync. These are proposed Phase V enhancements; do not assume a cloud backup exists. Export GPX for portability.
+`hostedRouteRepository.ts` is a placeholder. Database infrastructure and schema do not provide working route CRUD, server-enforced ownership or cross-device sync. These remain future enhancements; do not assume a cloud backup exists. Export GPX for portability.
 
 The RWGPS library snapshot cache is transient server memory, not server-side saved route persistence or cross-device synchronization.
+
+## Durable route modification transactions
+
+Calculation and preview do not mutate the active route. Apply requires valid production geometry and a current snapshot/draft. The transaction persists the reconciled route before activating it; persistence failure must not silently replace the active route. Undo restores the original snapshot through the same persistence coordination and rejects stale or subsequently edited state. Undo is single-level and session-scoped, not a durable history across reloads. Applied route state survives reload through the active-route repository. No cross-tab transaction isolation or server synchronization is provided. See [[Route-Modification]].

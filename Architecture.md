@@ -13,6 +13,8 @@ flowchart TB
  UI --> API[NestJS API / rate limiter]
  API --> R[Ride with GPS OAuth and routes]
  API --> O[Overpass rest stop discovery]
+ API --> ORS[HeiGIT cycling routing]
+ UI -. Optional production beacon .-> CF[Cloudflare Web Analytics]
  API --> H[Health endpoint]
  H -. Optional TypeORM .-> D[(PostgreSQL / PostGIS)]
  S[Shared TypeScript models] --> UI
@@ -21,7 +23,9 @@ flowchart TB
 
 Core calculations and persistence remain frontend responsibilities. The API is not a cloud route repository. Shared models, canonical km/km/h units, separation of concerns and local-first planning remain architectural principles.
 
-## 2. Current Deployed Architecture
+## 2. Earlier deployed architecture illustration
+
+The following historical illustration predates v1.2.0; the high-level diagram above includes the current routing and analytics integrations.
 <img width="734" height="748" alt="image" src="https://github.com/user-attachments/assets/37d66cec-2eba-4f72-8759-4261e5d119f3" />
 
 ## 3. Development and Production
@@ -209,3 +213,8 @@ The database is managed locally using Docker Compose.
 
 The API implements Ride with GPS OAuth, identity, route list/detail and disconnect, plus Overpass rest stop discovery and configurable rate limiting. See [[Ride-with-GPS]] and [[Deployment]]. Hosted route CRUD, server-enforced route ownership, cross-device synchronization and general ERP account authentication remain unimplemented.
 
+## 9. Route modification and analytics
+
+The frontend owns the route modification draft, traversal-occurrence anchors, candidate reconciliation, preview and persistence transaction. Production cycling legs are requested through the NestJS routing controller; the server alone holds the HeiGIT credential. Test geometry cannot be applied. See [[Route-Modification]] and [[Routes-Storage-Architecture]].
+
+After application mount, an optional production-only initializer inserts the asynchronous Cloudflare beacon when explicitly enabled and supplied with a valid site token. The browser communicates directly with Cloudflare for analytics, independently of ERP API calls. Analytics is not required for planning or storage. See [[Web-Analytics-and-Privacy]].

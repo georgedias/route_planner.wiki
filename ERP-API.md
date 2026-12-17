@@ -10,6 +10,9 @@
 |/ | Public
 |/healthz | Public — generic hosting health check
 |/api/v1/health | Public — application health
+|/api/v1/version | Public — build metadata
+|/api/v1/routing/status | Service access policy — routing configuration status
+|/api/v1/routing/leg | Service access policy — rate limited, routing must be enabled
 |/api/v1/rest-stops/search | Public — rate limited
 |/api/v1/integrations/ridewithgps/connect | Public — rate limited
 |/api/v1/integrations/ridewithgps/callback | Valid OAuth state and authorization code
@@ -52,3 +55,17 @@ app.useGlobalPipes(
 )
 ```
 This provides validation and transformation for endpoints using appropriately decorated DTO classes. It does not automatically validate TypeScript interfaces at runtime.
+
+## Production cycling routing
+
+`GET /api/v1/routing/status` returns `{ "enabled": true }` when routing is explicitly enabled and a key is configured; it is not an upstream authentication probe.
+
+`POST /api/v1/routing/leg` accepts JSON with `from` and `to` longitude/latitude pairs, for example:
+
+```json
+{"from":[-96.56,38.16],"to":[-96.55,38.16]}
+```
+
+The API validates distinct finite coordinates and bounds, requests road-cycling GeoJSON from the official HeiGIT HTTPS endpoint, and returns `coordinates`, `elevations` (meters or null), and optional sanitized `warnings`. The server uses a 15-second cancellation timeout and bounded upstream responses. Disabled routing returns 503; invalid endpoints return 400; provider failures are mapped to controlled errors, including 429 for quota exhaustion and 504 for timeout. Provider credentials and raw error bodies are not returned. The frontend validates geometry and enforces a 50 m endpoint tolerance. See [[Route-Modification]].
+
+Cloudflare analytics is a browser-to-provider integration, not an ERP API endpoint. See [[Web-Analytics-and-Privacy]].

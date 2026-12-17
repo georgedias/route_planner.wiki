@@ -79,4 +79,24 @@ The updated calculations are reflected in the route planner and checkpoint infor
 
 ### Checkpoint Creation Workflow
 
-Open the editor from a sidebar action, route click or discovered rest stop. Enter name, distance, segment speed and stop duration. Map-created checkpoints can change type except to Finish. Validate distance and proximity; on conflict choose Cancel, Edit Location or Replace Existing Checkpoint. Finish is protected and replacement is blocked for multiple conflicts. Confirm to update the schedule and autosave. See [[Home]] and the [frontend README](https://github.com/georgedias/route_planner/blob/v1.1.0/apps/web/README.md).
+Open the editor from a sidebar action, route click or discovered rest stop. Enter name, distance, segment speed and stop duration. Map-created checkpoints can change type except to Finish. Validate distance and proximity; on conflict choose Cancel, Edit Location or Replace Existing Checkpoint. Finish is protected and replacement is blocked for multiple conflicts. Confirm to update the schedule and autosave. See [[Home]] and the [frontend README](https://github.com/georgedias/route_planner/blob/v1.2.0/apps/web/README.md).
+
+### Route modification transaction
+
+```mermaid
+flowchart TD
+ A[Select existing checkpoint and destination] --> B[Select traversal anchors]
+ B --> C[Calculate and reconcile candidate]
+ C --> D[Preview without changing active route]
+ D --> E{Valid production geometry and current draft?}
+ E -->|Yes| F[Persist candidate and activate]
+ E -->|No| G[Edit or cancel]
+ F --> H[Session Undo available]
+ H --> I[Persist and restore original route]
+```
+
+Out-and-back uses one traversal occurrence; localized reroute uses departure and rejoin occurrences. Changes to the draft invalidate previous calculations. Test geometry is preview-only. See [[Route-Modification]] for engineering constraints and in-app Help for user instructions.
+
+### Optional analytics lifecycle
+
+After mounting, the production initializer may insert one asynchronous beacon. Blocking or failing analytics does not prevent planning. See [[Web-Analytics-and-Privacy]].

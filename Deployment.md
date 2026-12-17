@@ -1,18 +1,18 @@
 # Deployment
 
-Accepted production: [ERP v1.1.0](https://endurance-route-planner.onrender.com/). Branch `deployment/render`; `main` synchronized after release by user report. Render Blueprint `render.yaml` specifies `0.5c-512mb` Docker compute. PostgreSQL is disabled.
+Accepted production: [ERP v1.2.0](https://endurance-route-planner.onrender.com/). Branch `deployment/render`; deployment commit `1b30ee114d3e0ba6be9d3b5acb3cabaf3a9acf52`. The release tag points to main commit `6f4dbfed5703a379f262e18f54a00fa1cceab593`; both commits have identical trees. Render Blueprint `render.yaml` specifies `0.5c-512mb` Docker compute. PostgreSQL is disabled.
 
 ## Public Render deployment
 
-The initial public deployment is at https://endurance-route-planner.onrender.com/ on branch `deployment/render`. The Render Dockerfile builds both workspaces with hosted mode and a same-origin `/api/v1` base URL. Keep `ERP_RENDER_HOSTED=true`, `ERP_ACCESS_MODE=public`, `NODE_ENV=production` and the existing OAuth secrets in Render. Set `WEB_ORIGIN` to the public origin, `RWGPS_RETURN_URL` to the homepage with trailing slash, and register `RWGPS_REDIRECT_URI=https://endurance-route-planner.onrender.com/api/v1/integrations/ridewithgps/callback`. Leave `DATABASE_URL` unset for database-free operation. Optional rate-limit overrides and proxy trust are documented in the [API README](https://github.com/georgedias/route_planner/blob/v1.1.0/apps/api/README.md).
+The initial public deployment is at https://endurance-route-planner.onrender.com/ on branch `deployment/render`. The Render Dockerfile builds both workspaces with hosted mode and a same-origin `/api/v1` base URL. Keep `ERP_RENDER_HOSTED=true`, `ERP_ACCESS_MODE=public`, `NODE_ENV=production` and the existing OAuth secrets in Render. Set `WEB_ORIGIN` to the public origin, `RWGPS_RETURN_URL` to the homepage with trailing slash, and register `RWGPS_REDIRECT_URI=https://endurance-route-planner.onrender.com/api/v1/integrations/ridewithgps/callback`. Leave `DATABASE_URL` unset for database-free operation. Optional rate-limit overrides and proxy trust are documented in the [API README](https://github.com/georgedias/route_planner/blob/v1.2.0/apps/api/README.md).
 
-Render uses `/healthz` for readiness. The public `/api/v1/health` returned HTTP 200 with `database: not_configured` and `postgis: null` on December 7, 2026. The corrected OpenStreetMap referrer policy was confirmed in that response. Retain MapLibre/OpenStreetMap for light use subject to the tile usage policy; consider a configurable provider such as MapTiler if traffic grows. See the [API configuration and security guidance](https://github.com/georgedias/route_planner/blob/v1.1.0/apps/api/README.md) and [frontend workspace guidance](https://github.com/georgedias/route_planner/blob/v1.1.0/apps/web/README.md). The five multi-user production acceptance checks and four profile UI refinement checks passed by user report on December 7, 2026.
+Render uses `/healthz` for readiness. The public `/api/v1/health` returned HTTP 200 with `database: not_configured` and `postgis: null` on December 7, 2026. The corrected OpenStreetMap referrer policy was confirmed in that response. Retain MapLibre/OpenStreetMap for light use subject to the tile usage policy; consider a configurable provider such as MapTiler if traffic grows. See the [API configuration and security guidance](https://github.com/georgedias/route_planner/blob/v1.2.0/apps/api/README.md) and [frontend workspace guidance](https://github.com/georgedias/route_planner/blob/v1.2.0/apps/web/README.md). The five multi-user production acceptance checks and four profile UI refinement checks passed by user report on December 7, 2026.
 
 ### Deploy or update on Render
 
 1. For a new deployment, choose New > Blueprint in the [Render dashboard](https://dashboard.render.com), connect the repository and select the branch containing `render.yaml`. The existing deployment already uses `deployment/render`; no new service is needed.
 2. Configure the service environment as described above and in the API README. If the assigned hostname differs, update `WEB_ORIGIN`, `RWGPS_RETURN_URL`, `RWGPS_REDIRECT_URI` and the registered provider callback together. Render supplies `PORT`.
-3. For source updates, run `npm run build` before committing and pushing to the connected branch. Allow automatic deployment or select Manual Deploy. Documentation-only changes do not require a build. Verify the intended commit is deployed.
+3. For source updates, run `npm run verify`, review the candidate and preserve the rollback baseline before publishing to the connected branch. Keep Auto-Deploy Off for the existing service and manually deploy the approved commit. Wiki and project website updates do not require a Render build. Verify the intended commit is deployed.
 4. Open the homepage in a private browser window, verify map rendering and check `/api/v1/health`. Free instances may sleep and cold starts may be slow.
 
 Public access is the Blueprint default. To restore the shared HTTP Basic access gate, set `ERP_ACCESS_MODE=private`, configure `ERP_ACCESS_USER` and a strong `ERP_ACCESS_PASSWORD` of at least 24 characters, and persist the mode in `render.yaml` to avoid Blueprint reconciliation. Keep HTTPS enabled. Basic authentication is not individual account authentication. Public mode exposes anonymous planner and discovery endpoints; provider account routes still require OAuth. Basic rate limiting is included in the multi-user update, not a complete security audit.
@@ -27,7 +27,7 @@ All five production acceptance checks passed by user report on December 7, 2026:
 
 Render serves the built frontend and API on one HTTPS origin when `ERP_RENDER_HOSTED=true`. `ERP_ACCESS_MODE=public` permits anonymous planner access; private mode (the runtime default) requires `ERP_ACCESS_USER` and `ERP_ACCESS_PASSWORD` (at least 24 characters). Ride with GPS routes still require individual OAuth authorization. `/healthz` is the generic hosted readiness probe; `/api/v1/health` reports database status. The database-free response is HTTP 200 with `database: not_configured` and `postgis: null`. The hosted referrer policy is `strict-origin-when-cross-origin` for OpenStreetMap tiles.
 
-This is not a general-purpose multi-tenant route-storage API. Browser workspaces are not server-enforced access control. Keep secrets secure and review proxy trust, database TLS, backups, migrations and operational controls as applicable. See [Render deployment](https://github.com/georgedias/route_planner/blob/v1.1.0/README.md#public-render-deployment) and [frontend workspace guidance](https://github.com/georgedias/route_planner/blob/v1.1.0/apps/web/README.md#guest-and-connected-workspaces).
+This is not a general-purpose multi-tenant route-storage API. Browser workspaces are not server-enforced access control. Keep secrets secure and review proxy trust, database TLS, backups, migrations and operational controls as applicable. See [Render deployment](https://github.com/georgedias/route_planner/blob/v1.2.0/README.md#public-render-deployment) and [frontend workspace guidance](https://github.com/georgedias/route_planner/blob/v1.2.0/apps/web/README.md#guest-and-connected-workspaces).
 
 ## Optional managed PostgreSQL on Render
 
@@ -57,7 +57,7 @@ On December 10, 2026, v1.0.1 was accepted as the then-current production baselin
 
 ## v1.1.0 release verification
 
-The stable release was published on December 10, 2026. Production commit: `998bd3c331150b655b8e2ecf099c52a9f0580c19`; build timestamp: `2026-12-10T20:03:05.027Z`; API environment: `hosted`. The production health and version endpoints returned HTTP 200 with the expected revision. The release tag identifies the deployed commit, not the main merge commit. The previous v1.0.0 and v1.0.1 tags remain preserved by acceptance.
+The stable release was published on December 10, 2026. Production commit: `998bd3c331150b655b8e2ecf099c52a9f0580c19`; build timestamp: `2026-12-10T20:03:05.027Z`; API environment: `hosted`. The production health and version endpoints returned HTTP 200 with the expected revision. For v1.1.0, the release tag identifies the deployed commit, not the main merge commit. The previous v1.0.0 and v1.0.1 tags remain preserved by acceptance.
 
 Verification: 175/175 automated tests passed; 38/38 release requirements passed or accepted by disposition; 16/16 UI checks and 28/28 production smoke checks accepted. Dependency audits and the single Render deployment were accepted by the maintainer. No new database or infrastructure was introduced. Browser workflows and release publication are maintainer-confirmed.
 
@@ -74,3 +74,21 @@ Framework and MapLibre bundles are separated; Help and About are deferred. The m
 [Official v1.1.0 release](https://github.com/georgedias/route_planner/releases/tag/v1.1.0)
 
 The root build generates shared metadata for both workspaces; Render supplies the Git revision through the Docker build argument. Verify `/api/v1/version` against the deployed commit.
+
+## v1.2.0 production configuration and verification
+
+The existing service uses repository-root context (`.`), a blank Root Directory, `deployment/render/Dockerfile`, and `node:26-bookworm-slim` for build and runtime. No Docker command override is required. Auto-Deploy is Off. The exact runtime Node patch version was not recorded.
+
+| Setting | Scope | Purpose |
+|---|---|---|
+| `ORS_ROUTING_ENABLED=true` | Backend runtime | Enable production cycling routing |
+| `ORS_API_KEY` | Backend runtime secret | HeiGIT credential (alternative: `HEIGIT_API_KEY`) |
+| `ORS_BASE_URL` | Backend runtime, optional | Defaults to `https://api.heigit.org/openrouteservice` |
+| `VITE_WEB_ANALYTICS_ENABLED=true` | Frontend Docker build | Explicitly enable optional production analytics |
+| `VITE_CLOUDFLARE_ANALYTICS_TOKEN` | Frontend Docker build | Cloudflare-issued public site identifier |
+
+Do not put routing or OAuth secrets in Vite variables. The Dockerfile declares analytics ARG and ENV values before `npm run build`; changing analytics configuration requires rebuilding the frontend image. Keep analytics disabled by default in independent builds. See [[Web-Analytics-and-Privacy]].
+
+On December 17, 2026 the maintainer confirmed manual deployment of `1b30ee114d3e0ba6be9d3b5acb3cabaf3a9acf52`, frontend and backend version 1.2.0, build UTC `2026-12-17T20:58:53.717Z`, successful health responses and normal application operation. Live routing, Ride with GPS account and URL imports, and Cloudflare reporting were subsequently accepted by the maintainer. The preceding production commit `998bd3c331150b655b8e2ecf099c52a9f0580c19` is the recorded rollback baseline. Rollback availability should be checked in Render before future changes; rollback of application code does not necessarily restore environment settings.
+
+Verify `/healthz`, `/api/v1/health`, `/api/v1/version`, About metadata, routing and OAuth workflows, and analytics behavior after future deployments. Health alone does not establish upstream integration availability. [Official v1.2.0 release](https://github.com/georgedias/route_planner/releases/tag/v1.2.0).

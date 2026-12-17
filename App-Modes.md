@@ -147,18 +147,25 @@ npm run format:check
 
 ### 8. Runtime Environment Variables
 
+Vite variables are build-time inputs for production bundles; backend variables are runtime configuration.
+
 **Frontend**
 
 | Variable | Default / Value | Purpose |
 |---|---|---|
 | `VITE_APP_MODE` | `local` | Selects Local or Hosted Mode |
 | `VITE_API_BASE_URL` | `/api/v1` | API base URL |
+| `VITE_WEB_ANALYTICS_ENABLED` | `false` | Explicit production analytics opt-in |
+| `VITE_CLOUDFLARE_ANALYTICS_TOKEN` | empty | Public site identifier; required when enabled |
 
 **Backend**
 
 | Variable | Default / Value | Purpose |
 |---|---|---|
 | `PORT` | `3000` | API server port |
+| `ORS_ROUTING_ENABLED` | `false` (unless explicitly true) | Enable production routing |
+| `ORS_API_KEY` / `HEIGIT_API_KEY` | unset | Server-only routing credential |
+| `ORS_BASE_URL` | `https://api.heigit.org/openrouteservice` | Official provider base URL |
 | `WEB_ORIGIN` | `http://localhost:5173` | Allowed frontend origin(s) for CORS |
 
 >[!IMPORTANT]
@@ -185,8 +192,8 @@ Vite variables are embedded into the frontend at build/startup time.
 
 ## 10. Production and verification
 
-See [[Deployment]] for Render and local production scripts. Both modes restore the current browser workspace; API-backed features require the API even in local mode. Never put secrets in VITE_* variables.
+See [[Route-Modification]] and [[Web-Analytics-and-Privacy]] for optional integrations. See [[Deployment]] for Render and local production scripts. Both modes restore the current browser workspace; API-backed features require the API even in local mode. Never put secrets in VITE_* variables.
 
-`npm run verify` runs type checks, tests and build; `npm run test:persistence` runs persistence tests. See the [root README](https://github.com/georgedias/route_planner/blob/v1.1.0/README.md) for all commands.
+`npm run verify` runs type checks, tests and build; `npm run test:persistence` runs persistence tests. See the [root README](https://github.com/georgedias/route_planner/blob/v1.2.0/README.md) for all commands.
 
 

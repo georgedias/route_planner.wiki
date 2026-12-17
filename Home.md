@@ -1,8 +1,8 @@
 # Endurance Route Planner – User Guide
 
-**v1.1.0 — Consolidated Performance and Functional Enhancements (December 10, 2026).** Stable production release; Phase V-D documentation closeout underway.
+**v1.2.0 — Consolidated Enhancements (December 2026).** Stable release deployed to Render on December 17, 2026.
 
-[Open ERP](https://endurance-route-planner.onrender.com/) · [Release v1.1.0](https://github.com/georgedias/route_planner/releases/tag/v1.1.0) · [[Deployment]] · [[ERP-Evolutionary-Progress]]
+[Open ERP](https://endurance-route-planner.onrender.com/) · [Release v1.2.0](https://github.com/georgedias/route_planner/releases/tag/v1.2.0) · [[Deployment]] · [[ERP-Evolutionary-Progress]]
 
 ## 1. Introduction
 
@@ -362,9 +362,13 @@ Browser data is scoped to origin and browser profile, not synchronized across de
 
 With the API running, search mapped places near the route using supported categories and radius. Results are estimates from OpenStreetMap/Overpass, not verified opening hours or road detours. Route coordinates are sent to the discovery service.
 
+### Route modification, Help and privacy
+
+Existing eligible checkpoints can be relocated using out-and-back or localized reroute strategies. Hosted production routing provides cycling geometry, comparative distances, map preview and durable Apply/Undo. See [[Route-Modification]]. The elevation profile can be collapsed or expanded; its preference is retained. Searchable in-application Help is the primary reference for operational instructions. Optional hosted web analytics is described in [[Web-Analytics-and-Privacy]].
+
 ## 10. Future development
 
-Server-side route storage, cross-device synchronization, configurable map providers are proposed Phase V work. See [[Phase-V-Maintenance]].
+Server-side route storage, cross-device synchronization and configurable map providers remain future work. See [[ERP-Evolutionary-Progress]] and [open issues](https://github.com/georgedias/route_planner/issues).
 
 ## 11. Planning Recommendations
 

@@ -1,4 +1,4 @@
-**ERP v1.1.0**
+**ERP v1.2.0**
 
 - [[Home|Home]]
 - [[App Modes|App-Modes]]
@@ -8,7 +8,9 @@
 - [[ERP Workflows|ERP-Workflows]]
 - [[Ride with GPS|Ride-with-GPS]]
 - [[Routes Storage Architecture|Routes-Storage-Architecture]]
+- [[Route Modification|Route-Modification]]
+- [[Web Analytics and Privacy|Web-Analytics-and-Privacy]]
 - [[Deployment]]
 - [[ERP Evolutionary Progress|ERP-Evolutionary-Progress]]
 
-[Production ERP](https://endurance-route-planner.onrender.com/) · [Release](https://github.com/georgedias/route_planner/releases/tag/v1.1.0)
+[Production ERP](https://endurance-route-planner.onrender.com/) · [Release](https://github.com/georgedias/route_planner/releases/tag/v1.2.0)
