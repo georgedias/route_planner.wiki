@@ -1,10 +1,12 @@
-**ERP v1.2.0**
+# **ERP v1.2.0**
 
+## Common Instructions
 * \[\[Home|Home]]
 * \[\[Ride with GPS|Ride-with-GPS]]
 * \[\[Routes Storage Architecture|Routes-Storage-Architecture]]
 * \[\[Route Modification|Route-Modification]]
 * \[\[Auto Compute|Auto-Compute]]
+### Developers Corner
 * \[\[App Modes|App-Modes]]
 * \[\[Architecture]]
 * \[\[ERP API|ERP-API]]
