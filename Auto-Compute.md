@@ -171,6 +171,32 @@ A minimum-duration certificate is issued only when an independently verified sch
 
 Speed refinement and balanced optimization use bounded, deterministic candidate searches. Except when zero preference deviation is attained, the selected candidate is identified as best verified, not a proven global preference optimum.
 
+
+### Time-Dependent Optimization and Candidate Refinement
+The Auto Compute searches for optimized ride schedules that account for changing riding conditions throughout the route, rather than assuming constant conditions from start to finish.
+
+#### Time-dependent optimization approach
+The optimizer considers how changing the speed or rest duration at one point affects riding conditions throughout the remaining route.
+
+<img width="796" height="554" alt="image" src="https://github.com/user-attachments/assets/4c7b49a7-96b7-4f57-9937-27db1258c84f" />
+
+This behavior has been demonstrated through automated testing. A faster candidate reaches a subsequent locked-speed segment before sunrise and violates the nighttime speed constraint. A slower candidate reaches that segment after sunrise and successfully completes the ride.
+
+The optimization engine consequently does not assume that increasing speed or decreasing rest always produces a feasible result.
+
+#### Constraint-aware rest redistribution
+When a checkpoint arrival or departure constraint is violated, Auto Compute can now generate candidates that redistribute rest between eligible checkpoints.
+
+For example:
+
+Checkpoint | Preferred rest | Redistributed rest
+-- | -- | --
+Earlier checkpoint | 10 min | 5 min
+Later checkpoint | 20 min | 25 min
+Total rest | 30 min | 30 min
+
+The redistribution preserves total rest, respects configured bounds and locked values, and records why the adjustment was introduced. Every resulting candidate is independently evaluated.
+
 ### Optimization workflow
 <img width="983" height="814" alt="image" src="https://github.com/user-attachments/assets/e82daeea-9097-4957-a900-fdc6850d2ff9" />
 
