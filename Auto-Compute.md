@@ -134,7 +134,12 @@ The proposed balanced objective minimizes normalized deviations from preferred s
 
 <img width="705" height="482" alt="image" src="https://github.com/user-attachments/assets/d6c8abc2-2025-43e3-a92c-b1873c081446" />
 
+## Proportional rest allocation
+The allocator uses a bounded water-filling algorithm, with computational complexity \(O(n\log n)\).
 
+The available rest time is first reduced by fixed rests and mandatory minimum durations. The remaining time is distributed proportionally among adjustable rest checkpoints.
+
+<img width="839" height="290" alt="image" src="https://github.com/user-attachments/assets/342fbd02-a434-4fb6-830f-d17368981f6d" />
 
 ## User interaction and transaction lifecycle
 
