@@ -134,6 +134,22 @@ The proposed balanced objective minimizes normalized deviations from preferred s
 
 <img width="705" height="482" alt="image" src="https://github.com/user-attachments/assets/d6c8abc2-2025-43e3-a92c-b1873c081446" />
 
+## Optimization objective
+The optimizer minimizes deviations from the rider's preferences rather than simply producing the fastest possible ride.
+<img width="766" height="201" alt="image" src="https://github.com/user-attachments/assets/3be0d926-f8d0-45b8-a9ff-6a4a87ab7e11" />
+
+When only one group is adjustable, that group receives the full objective weight.
+
+Strategy | Speed deviation weight | Rest deviation weight
+-- | -- | --
+Speed-only | 100% | 0%
+Rest-only | 0% | 100%
+Balanced — both groups adjustable | 50% | 50%
+Assess-only | Not optimized | Not optimized
+
+A lower objective score represents a candidate closer to the rider's preferred values. However, a candidate must first satisfy all evaluated hard constraints, the target duration and desired buffer before qualifying as a best-verified candidate.
+
+
 ## Proportional rest allocation
 The allocator uses a bounded water-filling algorithm, with computational complexity \(O(n\log n)\).
 
