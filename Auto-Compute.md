@@ -157,6 +157,23 @@ The available rest time is first reduced by fixed rests and mandatory minimum du
 
 <img width="839" height="290" alt="image" src="https://github.com/user-attachments/assets/342fbd02-a434-4fb6-830f-d17368981f6d" />
 
+## Static Optimization and Minimum-Duration Bounds
+The Auto Compute automatically generate, evaluate, and rank candidate schedules for time-independent ride conditions.
+The implementation distinguishes between minimizing ride duration and minimizing deviations from rider preferences. These are separate mathematical objectives.
+
+The relaxed minimum-duration bound is calculated as:
+
+<img width="769" height="130" alt="image" src="https://github.com/user-attachments/assets/0e669ad1-fcb1-41c7-9def-557deb101432" />
+
+All calculations use canonical kilometers, kilometers per hour and seconds. Locked values replace the corresponding minimum or maximum values.
+
+A minimum-duration certificate is issued only when an independently verified schedule attains the calculated lower bound within the declared 1-millisecond tolerance.
+
+Speed refinement and balanced optimization use bounded, deterministic candidate searches. Except when zero preference deviation is attained, the selected candidate is identified as best verified, not a proven global preference optimum.
+
+### Optimization workflow
+<img width="983" height="814" alt="image" src="https://github.com/user-attachments/assets/e82daeea-9097-4957-a900-fdc6850d2ff9" />
+
 ## User interaction and transaction lifecycle
 
 ```mermaid
