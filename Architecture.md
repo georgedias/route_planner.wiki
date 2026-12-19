@@ -26,6 +26,37 @@ Core calculations and persistence remain frontend responsibilities. The API is n
 
 <img width="2712" height="1218" alt="image" src="https://github.com/user-attachments/assets/8954c879-322f-4d41-9879-0819ccf42fd1" />
 
+## Auto Compute
+
+<img width="806" height="462" alt="image" src="https://github.com/user-attachments/assets/8261646b-9db8-4f0c-a377-4e7956cff4ef" />
+
+### Computation execution architecture
+The orchestration layer automatically selects the appropriate optimization engine based on the configured rider and checkpoint constraints.
+
+Configuration | Engine
+-- | --
+Standard speed and rest constraints | Static
+Automatic nighttime pacing | Dynamic
+Fixed nighttime pacing | Dynamic
+Elevation-aware pacing | Dynamic
+Checkpoint arrival or departure constraints | Dynamic
+
+#### Execution and reliability capabilities
+* The implementation supports:
+* Asynchronous background computation.
+* All four Auto Compute strategies.
+* Automatic optimization engine selection.
+* Phase-based computation progress.
+* Immediate cancellation through worker termination.
+* A configurable watchdog, capped at 15 seconds.
+* Candidate and computational work limits.
+* Rejection of stale results following route or configuration changes.
+* Rejection of malformed responses.
+* Immutable computation inputs and results.
+* Recovery following cancellation, timeout or worker failure.
+
+The active route remains unchanged throughout computation. No worker result independently authorizes Apply.
+
 ## 2. Earlier deployed architecture illustration
 
 The following historical illustration predates v1.2.0; the high-level diagram above includes the current routing and analytics integrations.
