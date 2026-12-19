@@ -20,8 +20,11 @@ flowchart TB
  S[Shared TypeScript models] --> UI
  S --> API
 ```
-
 Core calculations and persistence remain frontend responsibilities. The API is not a cloud route repository. Shared models, canonical km/km/h units, separation of concerns and local-first planning remain architectural principles.
+
+### Auto Compute & POI Discovery
+
+<img width="2712" height="1218" alt="image" src="https://github.com/user-attachments/assets/8954c879-322f-4d41-9879-0819ccf42fd1" />
 
 ## 2. Earlier deployed architecture illustration
 
