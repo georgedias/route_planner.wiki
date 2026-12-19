@@ -128,6 +128,14 @@ For each traversal portion, moving time equals distance divided by its effective
 
 The proposed balanced objective minimizes normalized deviations from preferred speeds and rest durations subject to hard bounds, locked values, time-dependent pacing and checkpoint constraints. Distance weighting, objective weights, zero-preference rest allocation, rounding tolerances and solver selection require architecture review. Proportional rest allocation must redistribute only within available unlocked bounds. Do not assume a simple average speed or a fixed nighttime distance is sufficient.
 
+<img width="695" height="802" alt="image" src="https://github.com/user-attachments/assets/7bc950eb-e15f-4c70-b099-6ad2bdc09f32" />
+
+## Mathematical model
+
+<img width="705" height="482" alt="image" src="https://github.com/user-attachments/assets/d6c8abc2-2025-43e3-a92c-b1873c081446" />
+
+
+
 ## User interaction and transaction lifecycle
 
 ```mermaid
