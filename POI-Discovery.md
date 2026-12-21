@@ -36,6 +36,10 @@ Catalog entries have stable identifiers, category identifiers, labels, icons and
 
 Preset membership is provisional until existing discovery behavior and provider coverage are assessed. Individual selection, category selection, Select All, Clear and Restore Defaults shall be supported. Persist preferences using existing settings mechanisms and respect configured units. Clear selection must not accidentally trigger an unrestricted query.
 
+## Architect implement by ERP for POI discovery
+
+<img width="739" height="625" alt="image" src="https://github.com/user-attachments/assets/bf06c5ae-8cdf-4e9d-96d5-15a229a303fd" />
+
 ## Conceptual architecture
 
 ```mermaid
