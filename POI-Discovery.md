@@ -88,6 +88,27 @@ The important distinction is that ERP automatically calculates the search bounda
 
 ERP would never assume that a provider contains worldwide data simply because its endpoint is accessible.
 
+## Geographic Provider Registry and Automatic Coverage Selection
+
+ERP provides the following capabilities:
+
+- Configurable registry of up to eight approved discovery providers.
+- Automatic geographic provider selection based on the selected route, search scope and search radius.
+- Geographic coverage validation before contacting a provider.
+- Configurable provider priority and provider-specific cooldown.
+- Compatibility with existing provider environment variables.
+- Updated POI Discovery help dialog and coverage notifications.
+- Eight additional automated provider tests.
+
+### How automatic provider selection works
+
+<img width="823" height="402" alt="image" src="https://github.com/user-attachments/assets/2b98ca59-e37c-458c-99f5-fe9a9e1380ae" />
+
+The geographic coverage is configured once per provider, rather than manually adjusted for each imported route.
+
+ERP automatically determines which configured provider covers the requested area. This remains independent of the map provider.
+
+
 ## Discovery scope and spatial processing
 
 Support the entire route, selected route segments and a radius around selected checkpoints, subject to provider capabilities. Convert configured distances into consistent internal units. Build a corridor or bounded query covering the selected geometry; partition long routes when required, then filter results against the actual selected scope. Bounding boxes alone are not sufficient to establish corridor membership.
