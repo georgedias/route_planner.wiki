@@ -64,6 +64,26 @@ flowchart TD
 
 The coordinator owns query lifecycle and bounded execution. The provider adapter isolates provider-specific query and response formats. Normalization, spatial calculations and catalog configuration should be independently testable. Existing map, route, checkpoint and settings services should be reused where practical. Physical placement of adapters, caching and orchestration in the web or API layers remains subject to source assessment and provider credential requirements.
 
+## Automatic geographic provider selection
+ERP automatically calculates the geographic extent of the requested search (for POIs), including the selected search radius, and compares it against a registry of approved provider coverage areas.
+
+<img width="759" height="750" alt="image" src="https://github.com/user-attachments/assets/5e526c78-6906-4011-8ece-95a583b7d705" />
+
+For example:
+
+Imported route | Geographic region | Eligible providers
+-- | -- | --
+UNBOUND Gravel 350 | Kansas, USA | Global, North America
+Coldwater Climbs | Alabama and Tennessee, USA | Global, North America
+Paris–Brest–Paris | France | Global, Europe
+London–Edinburgh–London | United Kingdom | Global, Europe
+Transcontinental Race | Multiple European countries | Global, qualifying regional providers
+
+
+The important distinction is that ERP automatically calculates the search boundaries, while the coverage of each provider would remain explicitly qualified.
+
+ERP would never assume that a provider contains worldwide data simply because its endpoint is accessible.
+
 ## Discovery scope and spatial processing
 
 Support the entire route, selected route segments and a radius around selected checkpoints, subject to provider capabilities. Convert configured distances into consistent internal units. Build a corridor or bounded query covering the selected geometry; partition long routes when required, then filter results against the actual selected scope. Bounding boxes alone are not sufficient to establish corridor membership.
