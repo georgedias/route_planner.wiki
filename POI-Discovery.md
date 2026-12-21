@@ -108,6 +108,11 @@ The geographic coverage is configured once per provider, rather than manually ad
 
 ERP automatically determines which configured provider covers the requested area. This remains independent of the map provider.
 
+### Search discovery providers
+
+ERP does not require a provider to cover the entire requested search area, it evaluates each search section independently and utilized the appropriate provider.
+
+<img width="744" height="327" alt="image" src="https://github.com/user-attachments/assets/2fc44cdf-99e2-4927-b14d-dc5c69c276d7" />
 
 ## Discovery scope and spatial processing
 
