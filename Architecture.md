@@ -25,10 +25,6 @@ flowchart TB
 [![Architecture diagram of georgedias/route_planner](https://gitdiagram.com/georgedias/route_planner/diagram.png)](https://gitdiagram.com/georgedias/route_planner?utm_source=readme&utm_medium=picture)
 
 
-[![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/georgedias/route_planner?utm_source=readme&utm_medium=badge)
-
-
-
 Core calculations and persistence remain frontend responsibilities. The API is not a cloud route repository. Shared models, canonical km/km/h units, separation of concerns and local-first planning remain architectural principles.
 
 ### Auto Compute & POI Discovery
