@@ -1,4 +1,4 @@
-# **ERP v1.2.0**
+# **ERP v1.3.0**
 
 ## Common Instructions
 
@@ -26,5 +26,4 @@
 
 * \[\[Web Analytics and Privacy|Web-Analytics-and-Privacy]]
 
-[Production ERP](https://endurance-route-planner.onrender.com/) · [Release](https://github.com/georgedias/route_planner/releases/tag/v1.2.0)
-
+[Production ERP](https://endurance-route-planner.onrender.com/) · [Releases](https://github.com/georgedias/route_planner/releases)

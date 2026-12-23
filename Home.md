@@ -1,8 +1,8 @@
 # Endurance Route Planner – User Guide
 
-**v1.2.0 — Consolidated Enhancements (December 2026).** Stable release deployed to Render on December 17, 2026.
+**ERP v1.3.0 — Auto Compute and Enhanced POI Discovery.** This guide describes v1.3.0 functionality; see GitHub Releases and the application About dialog for the published and deployed versions.
 
-[Open ERP](https://endurance-route-planner.onrender.com/) · [Release v1.2.0](https://github.com/georgedias/route_planner/releases/tag/v1.2.0) · [[Deployment]] · [[ERP-Evolutionary-Progress]]
+[Open ERP](https://endurance-route-planner.onrender.com/) · [GitHub Releases](https://github.com/georgedias/route_planner/releases) · [[Deployment]] · [[ERP-Evolutionary-Progress]]
 
 ## 1. Introduction
 
@@ -36,7 +36,7 @@ It does **not**:
 
 - Provide turn-by-turn navigation or live riding directions.
 - Track the rider's live GPS position, speed, or progress.
-- Automatically generate road routes or calculate new roads between points.
+- Automatically generate a complete route from scratch; explicit route modification can request cycling geometry from a configured routing service.
 - Guarantee that estimated checkpoint or finish times will be achieved.
 
 The planner works with route geometry that has been created or imported. Changing a target distance does not automatically generate or reroute the track.
@@ -58,10 +58,10 @@ The main Route Planner screen provides access to the route map, route informatio
 The main navigation provides access to:
 
 - **Route Planner** – Create and edit your route plan.
-- **My Routes** – Intended for managing saved routes; availability depends on implementation.
+- **My Routes** – Manage saved routes in the current browser workspace.
 - **Ride with GPS** – Connect and import routes from your authorized account.
 - **Settings** – Configure application preferences.
-- **Help** – Open this user guide.
+- **Help** – Search in-application Help for operational guidance.
 
 ### Basic planning workflow
 
@@ -75,7 +75,7 @@ A typical planning session follows these steps:
 6. Add checkpoints and aid stations.
 7. Enter planned rest or stop durations.
 8. Review the calculated arrival and departure times.
-9. Adjust speeds and stop durations to evaluate different pacing strategies.
+9. Adjust speeds and stop durations manually or use Auto Compute to compare a constrained plan. Discover facilities and explicitly add or relocate planned stops if needed.
 10. Print a checkpoint cue sheet for use during the ride.
 
 ---
@@ -141,9 +141,13 @@ Depending on checkpoint type and the available data, checkpoint information can 
 
 The starting point of the ride. The ride start time provides the reference for subsequent schedule calculations.
 
-**Intermediate checkpoint**
+**Split**
 
 A point along the route used to divide the route into segments and review progress and estimated timing.
+
+**Rest Stop**
+
+A planned break or resupply stop. Rest Stop and Aid Station stop durations are eligible for adjustment by Auto Compute; Split and Finish stop durations remain fixed.
 
 **Aid Station**
 
@@ -152,6 +156,8 @@ A planned stop for supplies, food, water, or other support. A stop duration can 
 **Finish**
 
 The endpoint of the planned route. The planner calculates an estimated arrival time. A finish checkpoint does not require a planned departure time.
+
+The Finish is protected. The Checkpoints list can be collapsed while checkpoint creation controls and the Checkpoint details table remain accessible. Expand the list to edit or delete eligible checkpoints. The **?** beside Checkpoints explains their types.
 
 ### Editing checkpoints
 
@@ -212,6 +218,10 @@ Actual results will depend on conditions during the ride.
 
 ---
 
+### Auto Compute
+
+Open **Auto Compute** to evaluate the full GPS track against the ride time limit and desired finish buffer. Select Balanced speed and rest, Speed only, Rest only or Assess existing plan. Configure rider bounds, nighttime and optional terrain pacing, and any individual checkpoint locks or time windows. Validate, calculate and compare results before explicitly applying a verified plan. **Undo Auto Compute** above Checkpoint details restores the previous plan once within the session. Original geometry is unchanged by pacing computation. See [[Auto-Compute]].
+
 ## 6. GPX and TCX Files
 
 Both modes support GPX and TCX import and GPX export.
@@ -234,6 +244,8 @@ Imported waypoint names should be retained where available.
 Use the application's export functionality to produce a GPX file.
 
 The exported file can then be used with compatible applications and devices.
+
+GPX exports supported checkpoint and ride settings, not the full Auto Compute configuration or verified applied schedule. Use My Routes to retain saved route-specific planning configuration.
 
 ### Important notes
 
@@ -358,17 +370,19 @@ The profile menu displays Guest or the connected Ride with GPS name and initials
 
 Browser data is scoped to origin and browser profile, not synchronized across devices. Settings are browser-wide. Use separate browser profiles on shared computers and export important routes as GPX backups. See [[Routes-Storage-Architecture]] and [[Ride-with-GPS]].
 
-### Rest stop discovery
+### Point of interest discovery
 
-With the API running, search mapped places near the route using supported categories and radius. Results are estimates from OpenStreetMap/Overpass, not verified opening hours or road detours. Route coordinates are sent to the discovery service.
+With the API available, choose Traditional Rest Stops (sampled whole-route search) or Enhanced POI Discovery (36 types, seven presets and three geographic scopes). Search radius follows your distance units without changing its physical size. Enhanced discovery requires coverage-qualified providers configured by the operator; partial or empty results do not prove facility absence. Choose a facility to view details; explicitly add a planned stop or modify an existing checkpoint. Geographic proximity is not riding distance. See [[POI-Discovery]].
 
 ### Route modification, Help and privacy
 
-Existing eligible checkpoints can be relocated using out-and-back or localized reroute strategies. Hosted production routing provides cycling geometry, comparative distances, map preview and durable Apply/Undo. See [[Route-Modification]]. The elevation profile can be collapsed or expanded; its preference is retained. Searchable in-application Help is the primary reference for operational instructions. Optional hosted web analytics is described in [[Web-Analytics-and-Privacy]].
+Existing eligible checkpoints can be relocated using out-and-back or localized reroute strategies. Add a new stop directly on the route or via a validated cycling out-and-back to a discovered facility without relocating an existing checkpoint. Review comparative distances and map preview before Apply; Undo is session-scoped. See [[Route-Modification]].
+
+The map can be expanded vertically without moving the Route Summary from its adjacent position. Hover over the elevation profile to locate the corresponding point on the map. The elevation profile and checkpoint list can be collapsed. Displayed distances, speeds and numeric durations use at most two decimal places; underlying calculations retain precision. Searchable Help and contextual **?** controls explain planning options. Optional hosted analytics is described in [[Web-Analytics-and-Privacy]].
 
 ## 10. Future development
 
-Server-side route storage, cross-device synchronization and configurable map providers remain future work. See [[ERP-Evolutionary-Progress]] and [open issues](https://github.com/georgedias/route_planner/issues).
+Server-side route storage, cross-device synchronization and selectable map providers remain future work. See [[ERP-Evolutionary-Progress]].
 
 ## 11. Planning Recommendations
 
@@ -428,4 +442,3 @@ The Endurance Route Planner is intended to assist with route preparation, pacing
 It is not a substitute for navigation equipment, official event information, route verification, or the rider's own judgement.
 
 Always verify route details, checkpoint locations, event cut-off times, road conditions, and safety requirements before starting a ride.
-

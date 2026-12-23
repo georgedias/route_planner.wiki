@@ -190,10 +190,21 @@ These variables control the application's runtime environment, not the user's pr
 Vite variables are embedded into the frontend at build/startup time.
 
 
+## Capability availability
+
+| Capability | Browser-only local mode | API available / hosted mode |
+| --- | --- | --- |
+| Import, manual planning, My Routes, GPX export | Yes | Yes |
+| Auto Compute and Apply/Undo | Yes; geographic lookup and fixed-local pacing require generated assets | Yes; same browser engine and generated assets |
+| Traditional Rest Stops | Requires API and reachable Overpass | Yes, subject to provider availability |
+| Enhanced POI Discovery | Requires API and approved provider coverage | Yes, subject to coverage, freshness and limits |
+| Cycling detour Apply | Requires enabled production routing API | Yes, if configured and validated |
+| Ride with GPS import | Requires API with OAuth configuration | Yes, if configured |
+
+See [[Deployment]] for geographic generation and API environment settings. Provider variables are backend runtime settings. Auto Compute does not require POI discovery, routing or a database.
+
 ## 10. Production and verification
 
 See [[Route-Modification]] and [[Web-Analytics-and-Privacy]] for optional integrations. See [[Deployment]] for Render and local production scripts. Both modes restore the current browser workspace; API-backed features require the API even in local mode. Never put secrets in VITE_* variables.
 
-`npm run verify` runs type checks, tests and build; `npm run test:persistence` runs persistence tests. See the [root README](https://github.com/georgedias/route_planner/blob/v1.2.0/README.md) for all commands.
-
-
+`npm run verify` runs type checks, tests and build; `npm run test:persistence` runs persistence tests. See the [root README](https://github.com/georgedias/route_planner/blob/9ea78ff1784d26b6e844a69b0ae42336ca33571f/README.md) for all commands.

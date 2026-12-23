@@ -1,6 +1,6 @@
 # Route Modification
 
-ERP v1.2.0 relocates an existing eligible checkpoint to a discovered rest stop or custom destination. It does not add or delete checkpoints in the modification dialog. Finish is excluded from automatic checkpoint selection. Use searchable in-application Help for operational instructions.
+ERP relocates existing eligible checkpoints to discovered or custom destinations and supports inserting a new stop from a discovered POI without relocating an existing checkpoint. Finish is excluded from automatic relocation selection; delete checkpoints through the Checkpoints panel. See in-application Help.
 
 ## Strategies and traversal anchors
 
@@ -37,6 +37,12 @@ The preview retains the original route in blue, proposed geometry in dashed gree
 
 Apply validates the current snapshot and candidate, persists before activation and reconciles route, checkpoint and elevation data. Stale drafts and invalid geometry are rejected. Undo restores the original snapshot if no intervening edits invalidate it; it is single-level and session-scoped. Applied route state survives reload, but Undo is not a persistent history. See [[Routes-Storage-Architecture]].
 
-## Operational verification
+## Add a new planned stop from a discovered POI
 
-The maintainer confirmed live production calculations, both strategies (including a nonzero localized replacement), Apply/Undo, reload persistence and handled routing failures on December 17, 2026. This establishes the exercised workflows, not universal provider coverage or road safety. See [[Deployment]] and [Issue #4](https://github.com/georgedias/route_planner/issues/4).
+1. Select a facility on the map or in the discovery results, then choose Add new stop.
+2. Review the traversal occurrence if the route passes the location more than once.
+3. Choose direct insertion when the location is within 1 metre of the route, or an out-and-back cycling detour returning to the same occurrence.
+4. Set name, checkpoint type and stop duration, calculate and preview. Review riding distance change, target distance, incomplete elevation and routing warnings.
+5. Apply only a valid current candidate. Off-route detours require production routing; cancel leaves the active route unchanged.
+
+For relocation instead, choose Modify existing checkpoint. The clicked destination is preselected; choosing discovered places manually supports proximity filtering. Discovery alone does not create stops. A new Rest Stop or Aid Station is eligible for Auto Compute rest adjustment; Split and Finish stop durations are fixed. Applied geometry changes invalidate stale pacing results. See [[POI-Discovery]], [[Auto-Compute]] and [[Deployment]].

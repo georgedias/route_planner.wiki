@@ -265,27 +265,30 @@ Do not commit real database credentials, passwords, or other secrets to the repo
 
 ## 6. Current Implementation Status
 
-| Capability | v1.2.0 status |
+| Capability | v1.3.0 implementation |
 |---|---|
 | Route planning, map, checkpoints, cue sheets | Implemented |
 | GPX/TCX import and GPX export | Implemented |
 | Active route autosave and My Routes | Implemented in browser |
 | Ride with GPS OAuth, route import, identity | Implemented |
 | Guest/account workspace isolation | Implemented in browser |
-| Rest stop discovery | Implemented; dedicated hosted Overpass verification not independently confirmed |
+| Traditional Rest Stops and Enhanced POI Discovery | Implemented; enhanced requires qualified provider coverage |
 | About, build metadata, elevation units and pagination | Implemented |
 | API rate limiting and health | Implemented |
-| Checkpoint-driven route modification and production cycling routing | Implemented and production accepted |
+| Checkpoint-driven route modification and production cycling routing | Implemented; includes new POI stop insertion |
 | Durable Apply/Undo and collapsible elevation | Implemented |
 | Searchable Help | Implemented |
-| Optional Cloudflare analytics | Implemented and production reporting accepted |
-| Render public deployment | Accepted |
+| Optional Cloudflare analytics | Implemented; opt-in hosted build |
+| Render public deployment | Hosted configuration supported; deployed version is separate |
+| Auto Compute and time-dependent pacing | Implemented in browser Web Worker |
+| Geographic time-zone / pinned rules | Generated same-origin polygons and pinned IANA rules |
+
 | PostgreSQL/PostGIS infrastructure | Optional; disabled in production |
 | Server route CRUD, ownership and synchronization | Not implemented |
 
 ## 7. Future Architecture Development
 
-See [[ERP-Evolutionary-Progress]] and the [issue tracker](https://github.com/georgedias/route_planner/issues) for future enhancements.
+See [[ERP-Evolutionary-Progress]] for future enhancements.
 
 ## 8. Architectural Design Goals
 
@@ -303,11 +306,11 @@ The long-term architecture should preserve the following goals:
 
 ## 9. Summary
 
-The accepted v1.2.0 monorepo provides a local-first planner and a public hosted application with API integrations. Browser storage remains the route persistence mechanism in both modes. See [[Architecture]] and [[Deployment]].
+The monorepo provides a local-first planner and hosted API integrations. Browser storage remains the route persistence mechanism in both modes. See [[Architecture]] and [[Deployment]].
 
 New components: `apps/web/src/components/AboutDialog.vue`, `HelpPage.vue`, `utils/elevationUnits.ts`; API `src/version/version.controller.ts`; shared build coordination in `scripts/build-all.mjs`, `build-workspace.mjs`, `generate-build-metadata.mjs`.
 
-## v1.2.0 implementation locations
+## Integration implementation locations
 
 | Path | Responsibility |
 |---|---|
@@ -320,3 +323,24 @@ New components: `apps/web/src/components/AboutDialog.vue`, `HelpPage.vue`, `util
 | `deployment/render/Dockerfile` | Hosted build/runtime and analytics build arguments |
 
 See [[Route-Modification]], [[Web-Analytics-and-Privacy]] and [[App-Modes]] for configuration. Routing credentials are backend-only.
+
+
+## Planning and discovery implementation locations
+
+| Path | Responsibility |
+| --- | --- |
+| `packages/shared/src/planning.ts` | Versioned planning contracts |
+| `packages/shared/src/poi.ts` / `poiCatalog.ts` | Provider-neutral POI types, entity catalog and presets |
+| `apps/web/src/components/AutoComputeDialog.vue` | Configuration, validation, result review and Apply |
+| `apps/web/src/services/planning/routeSnapshot.ts` | Immutable input snapshot |
+| `apps/web/src/services/planning/autoComputeEngine.ts` | Optimization foundation |
+| `apps/web/src/services/planning/scheduleSimulator.ts` / `movingTraversal.ts` | Schedule and time-dependent traversal |
+| `apps/web/src/services/planning/geographicProvider.ts` / `pinnedClockRules.ts` | Geographic lookup and versioned civil clock |
+| `apps/web/src/services/planning/preferenceObjective.ts` / `restAllocation.ts` | Preference ranking and bounded proportional rest |
+| `apps/web/src/components/PoiDiscoveryHelp.vue` | Discovery modes and restrictions |
+| `apps/api/src/rest-stop-discovery/` | Discovery request handling, spatial planning and Overpass mappings/provider integration |
+| `scripts/build-geographic-data.py` | Generate pinned geographic assets |
+| `data/planning-geography/` / `data/planning-time/` | Dataset licensing |
+| `deployment/render/Dockerfile` | Geographic generation, frontend/backend build, hosted runtime |
+
+Generated `apps/web/public/planning-geography/` is excluded from Git; clean hosted builds generate it before compilation. See [[Deployment]].

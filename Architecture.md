@@ -12,7 +12,9 @@ flowchart TB
  W --> A[(Account browser storage)]
  UI --> API[NestJS API / rate limiter]
  API --> R[Ride with GPS OAuth and routes]
- API --> O[Overpass rest stop discovery]
+ API --> O[Traditional and Enhanced Overpass discovery]
+ UI --> AC[Auto Compute Web Worker]
+ AC --> GEO[Versioned geographic and clock data]
  API --> ORS[HeiGIT cycling routing]
  UI -. Optional production beacon .-> CF[Cloudflare Web Analytics]
  API --> H[Health endpoint]
@@ -42,7 +44,8 @@ Elevation-aware pacing | Dynamic
 Checkpoint arrival or departure constraints | Dynamic
 
 #### Execution and reliability capabilities
-* The implementation supports:
+The implementation supports:
+
 * Asynchronous background computation.
 * All four Auto Compute strategies.
 * Automatic optimization engine selection.
@@ -57,9 +60,15 @@ Checkpoint arrival or departure constraints | Dynamic
 
 The active route remains unchanged throughout computation. No worker result independently authorizes Apply.
 
+### Geographic and POI data boundaries
+
+Auto Compute uses versioned local clock rules and same-origin geographic assets, independent of map tiles and external routing. The worker receives a route snapshot and evaluated constraints, not mutable Pinia state. A current, verified result is explicitly applied through the persistence transaction.
+
+Enhanced POI Discovery uses shared provider-neutral facility identifiers and a backend registry of up to eight qualified Overpass endpoints. Each buffered search section is checked for coverage; failover, freshness, bounded queries and partial results are handled by the API. The rider decides whether a result becomes a checkpoint or detour. See [[Auto-Compute]], [[POI-Discovery]] and [[ERP-API]].
+
 ## 2. Earlier deployed architecture illustration
 
-The following historical illustration predates v1.2.0; the high-level diagram above includes the current routing and analytics integrations.
+The following historical illustration predates v1.2.0; the high-level diagram above includes the current routing, analytics and planning integrations.
 <img width="734" height="748" alt="image" src="https://github.com/user-attachments/assets/37d66cec-2eba-4f72-8759-4261e5d119f3" />
 
 ## 3. Development and Production
@@ -71,7 +80,6 @@ Development uses Vite and NestJS separately; the Vite proxy forwards `/api/v1` t
 Public access permits anonymous planning. Individual Ride with GPS authorization enables import and identity-based browser workspaces. Database infrastructure is optional. See [[Deployment]].
 
 ## 5. Frontend Architecture
-
 
 
 The frontend is built using Vue 3 and TypeScript.
@@ -158,7 +166,6 @@ The application supports:
 - Importing GPX routes
 - Importing TCX routes
 - Exporting GPX routes
-- Exporting TCX routes
 - Retaining available waypoint names during route handling
 
 Imported route geometry is used as the basis for subsequent planning.
@@ -179,7 +186,7 @@ The shared package is imported by the frontend using:
 import { ... } from '@endurance-route-planner/shared';
 ```
 
-The package currently includes the shared route model.
+The package includes the shared route model, versioned planning contracts, POI types, entity catalog and presets.
 
 ### Why a shared package is used
 
@@ -245,7 +252,7 @@ The database is managed locally using Docker Compose.
 
 ### 8.5 Integrations and limitations
 
-The API implements Ride with GPS OAuth, identity, route list/detail and disconnect, plus Overpass rest stop discovery and configurable rate limiting. See [[Ride-with-GPS]] and [[Deployment]]. Hosted route CRUD, server-enforced route ownership, cross-device synchronization and general ERP account authentication remain unimplemented.
+The API implements Ride with GPS OAuth, identity, route list/detail and disconnect, Traditional Rest Stops, Enhanced POI Discovery, production cycling routing and rate limiting. Hosted route CRUD, server-enforced ownership, cross-device synchronization and general ERP account authentication remain unimplemented.
 
 ## 9. Route modification and analytics
 

@@ -1,6 +1,6 @@
 # Web Analytics and Privacy
 
-ERP v1.2.0 optionally integrates Cloudflare Web Analytics for aggregate hosted application traffic and real-user performance measurements. It is not required for route planning, authentication or persistence. The project website is a separate static documentation surface; this integration does not add analytics to it.
+ERP optionally integrates Cloudflare Web Analytics for aggregate hosted application traffic and real-user performance measurements. It is not required for route planning, authentication or persistence. The project website is a separate static documentation surface; this integration does not add analytics to it.
 
 ## Configuration and lifecycle
 
@@ -21,17 +21,6 @@ ERP does not explicitly send route geometry, GPX/TCX contents, checkpoint names,
 
 Visits and page views are not exact counts of unique people or concurrent users. Browser privacy controls and blockers may prevent collection. Internal SPA navigation generated additional analytics measurements in the maintainer's test; not every internal view or action is necessarily a distinct page view. No custom feature-event tracking or presence heartbeat is implemented.
 
-Production verification observed the script returning HTTP 200 and the RUM POST returning HTTP 204. The Cloudflare dashboard showed five visits and five page views in the initial 24-hour reporting window. Blocking the script did not prevent normal ERP operation; a clean Incognito session successfully reported measurements. The cause of blocking in the normal browser profile was not conclusively established.
+Analytics blockers and browser privacy controls may prevent reporting. Planning remains available if analytics fails; use the provider dashboard to review aggregate trends.
 
-## Initial performance baseline
-
-| Metric | Initial P75 |
-|---|---:|
-| Page load | 651 ms |
-| Largest Contentful Paint | 2,584 ms |
-| Interaction to Next Paint | 896 ms |
-| Cumulative Layout Shift | 0 |
-
-These December 17, 2026 maintainer-observed values are a small initial sample, not a representative benchmark or performance acceptance threshold. Monitor trends before drawing conclusions. Review actual payloads and privacy behavior after changes to the integration or provider script.
-
-See [Cloudflare Web Analytics documentation](https://developers.cloudflare.com/web-analytics/) and [Issue #8](https://github.com/georgedias/route_planner/issues/8).
+See [Cloudflare Web Analytics documentation](https://developers.cloudflare.com/web-analytics/) for measurement and privacy guidance. Monitor trends rather than treating small samples as benchmarks.

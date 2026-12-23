@@ -1,6 +1,6 @@
 # Routes Storage Architecture
 
-ERP v1.2.0 uses browser persistence in both Local and Hosted modes. The account ID identifies a storage namespace, not a server-side route owner.
+ERP uses browser persistence in both Local and Hosted modes. The account ID identifies a storage namespace, not a server-side route owner.
 
 ```mermaid
 flowchart TD
@@ -33,3 +33,10 @@ The RWGPS library snapshot cache is transient server memory, not server-side sav
 ## Durable route modification transactions
 
 Calculation and preview do not mutate the active route. Apply requires valid production geometry and a current snapshot/draft. The transaction persists the reconciled route before activating it; persistence failure must not silently replace the active route. Undo restores the original snapshot through the same persistence coordination and rejects stale or subsequently edited state. Undo is single-level and session-scoped, not a durable history across reloads. Applied route state survives reload through the active-route repository. No cross-tab transaction isolation or server synchronization is provided. See [[Route-Modification]].
+
+
+## Auto Compute persistence
+
+Versioned route-specific planning configuration and applied pacing results are saved with the active route through the same browser repository. Calculate and preview are read-only. Apply validates the current route snapshot and verified result, persists before activation and updates the route in individual segment speed mode when required. Undo restores the preceding plan once during the session, provided intervening edits have not invalidated it. Reload preserves the applied route but not its Undo history.
+
+My Routes entries are separate from the active route; explicitly update the saved library copy. GPX preserves supported checkpoint speeds, rest durations and route settings, not all Auto Compute constraints or the verified applied schedule. Discovery results are informational until explicitly applied through checkpoint/route transactions. See [[Auto-Compute]] and [[POI-Discovery]].

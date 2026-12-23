@@ -79,13 +79,13 @@ The updated calculations are reflected in the route planner and checkpoint infor
 
 ### Checkpoint Creation Workflow
 
-Open the editor from a sidebar action, route click or discovered rest stop. Enter name, distance, segment speed and stop duration. Map-created checkpoints can change type except to Finish. Validate distance and proximity; on conflict choose Cancel, Edit Location or Replace Existing Checkpoint. Finish is protected and replacement is blocked for multiple conflicts. Confirm to update the schedule and autosave. See [[Home]] and the [frontend README](https://github.com/georgedias/route_planner/blob/v1.2.0/apps/web/README.md).
+Open the editor from a sidebar action, route click or discovered rest stop. Enter name, distance, segment speed and stop duration. Map-created checkpoints can change type except to Finish. Validate distance and proximity; on conflict choose Cancel, Edit Location or Replace Existing Checkpoint. Finish is protected and replacement is blocked for multiple conflicts. Confirm to update the schedule and autosave. See [[Home]] and the [frontend README](https://github.com/georgedias/route_planner/blob/9ea78ff1784d26b6e844a69b0ae42336ca33571f/apps/web/README.md).
 
 ### Route modification transaction
 
 ```mermaid
 flowchart TD
- A[Select existing checkpoint and destination] --> B[Select traversal anchors]
+ A[Select existing checkpoint or add new POI stop] --> B[Select traversal anchors]
  B --> C[Calculate and reconcile candidate]
  C --> D[Preview without changing active route]
  D --> E{Valid production geometry and current draft?}
@@ -96,6 +96,42 @@ flowchart TD
 ```
 
 Out-and-back uses one traversal occurrence; localized reroute uses departure and rejoin occurrences. Changes to the draft invalidate previous calculations. Test geometry is preview-only. See [[Route-Modification]] for engineering constraints and in-app Help for user instructions.
+
+### Auto Compute
+
+```mermaid
+flowchart TD
+ A[Capture route snapshot] --> B[Configure and validate strategy]
+ B --> C[Worker evaluates bounded candidates]
+ C --> D{Verified current result meets objectives?}
+ D -->|No| E[Diagnostics; no route change]
+ D -->|Yes| F[Compare original and proposed plan]
+ F --> G{Explicit Apply?}
+ G -->|Yes| H[Persist and activate]
+ G -->|No| E
+ H --> I[Session Undo]
+```
+
+Assess-only is read-only. Cancel, timeout and stale results cannot apply. See [[Auto-Compute]].
+
+### Enhanced POI Discovery
+
+```mermaid
+flowchart TD
+ A[Choose types radius and scope] --> B[API plans search sections]
+ B --> C[Select approved coverage-qualified provider]
+ C --> D[Bounded query and qualified failover]
+ D --> E[Normalize filter and report coverage]
+ E --> F[Show facility details]
+ F --> G{Explicit planning action?}
+ G -->|No| H[Route unchanged]
+ G -->|Add new stop| I[Direct insertion or out-and-back]
+ G -->|Modify checkpoint| J[Relocate existing checkpoint]
+ I --> K[Preview and Apply]
+ J --> K
+```
+
+Direct insertion requires the POI to be within 1 metre of the route. Off-route Apply requires valid cycling geometry. Only explicitly planned stops influence Auto Compute. See [[POI-Discovery]] and [[Route-Modification]].
 
 ### Optional analytics lifecycle
 

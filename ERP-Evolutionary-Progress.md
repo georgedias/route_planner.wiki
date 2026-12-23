@@ -15,29 +15,7 @@ This release introduces consolidated performance improvements, enhanced applicat
 ### Operations Monitor
 The ERP application [System Status](https://stats.uptimerobot.com/Jokvybmb5b) can now be monitor, where the Application, API, and Documentations hosted capabilities are verified to be operational.
 
-### API Additions
-
-See [[ERP-API]] for existing API documentation.
-
-#### Version
-The following endpoint was added: `GET /api/v1/version` returns HTTP 200 with: `Cache-Control: no-store`. 
-
-Fields: 
-  `name`, `version`, `buildDate` (UTC ISO timestamp or null), `commit` (Git revision or null), and `environment` (`hosted`, `production`, or `local`). 
-
-#### Ride with GPS (modifications)
-Route library requests may specify `pageSize=10|25|50|100` and `refresh=0|1`
-
-Invalid options return 400. Omitting pageSize retains legacy 100-route pages. The UI explicitly requests 25 by default.
-
-Example: `GET /api/v1/integrations/ridewithgps/routes?page=1&pageSize=25&source=all&visibility=all`.
-
-* Authentication remains required; unauthenticated requests return 401.
-* Eligible explicit-page-size requests use in-memory snapshots scoped to session, verified account and source, with 60-second TTL, up to 20 snapshots and 512 KiB serialized data per snapshot.
-* Identity is validated before reuse.
-* Refresh bypasses completed snapshots; identical in-flight retrievals may coalesce.
-* Disconnect and authorization failures invalidate relevant snapshots; incomplete retrievals retain warnings and are not cached as complete.
-* This is not durable route storage or a distributed cache.
+See [[ERP-API]] and [[Ride-with-GPS]] for current endpoint behavior.
 
 ---
 
@@ -45,8 +23,13 @@ Example: `GET /api/v1/integrations/ridewithgps/routes?page=1&pageSize=25&source=
 
 Released in December 2026 and deployed to Render on December 17. Adds checkpoint-driven route modification, occurrence-aware anchors, live HeiGIT cycling routing, comparative distances, preview, durable Apply/Undo, collapsible elevation profile, searchable Help and optional privacy-oriented Cloudflare Web Analytics. See [[Route-Modification]], [[Web-Analytics-and-Privacy]] and [[Deployment]].
 
-Implementation history: [Issue #4](https://github.com/georgedias/route_planner/issues/4), [PR #7](https://github.com/georgedias/route_planner/pull/7), [Issue #8](https://github.com/georgedias/route_planner/issues/8), [PR #9](https://github.com/georgedias/route_planner/pull/9). The maintainer reported 284 automated tests passing before release; production integration acceptance is recorded separately. Test counts are not code coverage.
+
+## v1.3.0 — Auto Compute and Enhanced POI Discovery
+
+Adds four constrained pacing strategies, automatic sunset/sunrise, optional terrain-aware pacing, checkpoint time constraints, comparative schedule visualization and explicit Apply/Undo. Enhanced POI Discovery includes 36 types in six categories, seven presets, unit-aware geographic scopes and coverage-qualified provider selection. New stop insertion supports direct placement or a validated out-and-back without relocating an existing checkpoint. Map expansion, elevation hover location, collapsible checkpoint list and consistent numeric display improve planning.
+
+See [[Auto-Compute]], [[POI-Discovery]], [[Route-Modification]] and [GitHub Releases](https://github.com/georgedias/route_planner/releases) for published release information.
 
 ## Release management
 
-Develop from `main`; promote approved application releases to `deployment/render`. Preserve existing stable tags, including v1.2.0. The v1.2.0 release tag identifies the main release commit; the deployment merge has identical source content. Documentation-only changes remain separate from production deployment.
+Develop from main; promote approved application releases to the deployment branch. Preserve release tags and rollback baselines. Wiki and project website updates are independent of application deployment. Future work includes selectable map providers, server-side route ownership/storage and cross-device synchronization.
