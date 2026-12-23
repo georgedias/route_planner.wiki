@@ -66,10 +66,97 @@ Auto Compute uses versioned local clock rules and same-origin geographic assets,
 
 Enhanced POI Discovery uses shared provider-neutral facility identifiers and a backend registry of up to eight qualified Overpass endpoints. Each buffered search section is checked for coverage; failover, freshness, bounded queries and partial results are handled by the API. The rider decides whether a result becomes a checkpoint or detour. See [[Auto-Compute]], [[POI-Discovery]] and [[ERP-API]].
 
-## 2. Earlier deployed architecture illustration
+## 2. Current Application Architecture — ERP v1.3.0
 
-The following historical illustration predates v1.2.0; the high-level diagram above includes the current routing, analytics and planning integrations.
-<img width="734" height="748" alt="image" src="https://github.com/user-attachments/assets/37d66cec-2eba-4f72-8759-4261e5d119f3" />
+The following logical deployment and component view shows how the browser-based planner, isolated computation engine, local persistence, hosted API and external service providers work together. The architecture is local-first: browser-only planning and Auto Compute do not require an account, a backend optimization service or a database. API-backed discovery, cycling routing and Ride with GPS import require their corresponding services to be available and configured.
+
+```mermaid
+flowchart TB
+    Rider([Rider])
+
+    subgraph Browser[Browser - Vue 3 and TypeScript]
+        UI[Route Planner UI - checkpoints, map, results and Help]
+        State[Pinia route and settings stores]
+        Manual[Manual schedule calculation - GPX and TCX import / GPX export]
+        AC[Auto Compute coordinator - snapshot and validation]
+        Worker[Web Worker - static or time-dependent optimization]
+        Clock[Geographic time zone and pinned IANA clock rules]
+        POI[POI discovery and route modification clients]
+        Tx[Candidate review - explicit Apply and session Undo]
+        Repo[Local route repository - active route and My Routes]
+        Storage[(IndexedDB with localStorage fallback)]
+        Map[MapLibre map and elevation profile]
+
+        UI <--> State
+        State <--> Manual
+        State --> AC
+        AC -->|Immutable snapshot and constraints| Worker
+        AC --> Clock
+        Clock --> Worker
+        Worker -->|Verified result or diagnostics| AC
+        AC -->|Current result| Tx
+        UI --> POI
+        POI -->|Explicit planning action| Tx
+        UI -->|Rider confirms Apply or Undo| Tx
+        Tx -->|Persist before activation| Repo
+        Tx -->|Activate committed route| State
+        State -->|Autosave| Repo
+        Repo <--> Storage
+        State --> Map
+        POI -->|Informational markers and preview| Map
+    end
+
+    subgraph Hosted[Hosted deployment - Render Docker / NestJS]
+        Web[Built frontend and versioned geographic assets]
+        API[REST API - validation and rate limiting]
+        OAuth[Ride with GPS OAuth and import]
+        Legacy[Traditional Rest Stops service]
+        Enhanced[Enhanced POI Discovery - query planning, coverage, freshness and cache]
+        Routing[Production cycling routing]
+        Health[Health and version endpoints]
+        DB[(Optional PostgreSQL / PostGIS)]
+        API --> OAuth
+        API --> Legacy
+        API --> Enhanced
+        API --> Routing
+        API --> Health
+        Health -. Optional database check .-> DB
+    end
+
+    subgraph Providers[External providers]
+        Tiles[OpenStreetMap tiles]
+        RWGPS[Ride with GPS]
+        Overpass[Approved Overpass endpoints]
+        ORS[HeiGIT / openrouteservice]
+        Analytics[Cloudflare Web Analytics - optional]
+    end
+
+    Shared[Shared TypeScript route, planning and POI contracts]
+    Build[Build pipeline - generate and verify pinned geographic assets]
+
+    Rider --> UI
+    Web -->|Serve frontend| UI
+    Web -->|Same-origin geographic assets| Clock
+    Build --> Web
+    Shared -. Compile-time contracts .-> State
+    Shared -. Compile-time contracts .-> API
+    POI <-->|HTTPS /api/v1| API
+    UI <-->|OAuth and route import| API
+    Map --> Tiles
+    OAuth <--> RWGPS
+    Legacy <--> Overpass
+    Enhanced <--> Overpass
+    Routing <--> ORS
+    UI -. Optional production beacon .-> Analytics
+```
+
+### Architectural boundaries
+
+- **Browser:** owns route geometry, checkpoints, planning constraints, schedule evaluation, map presentation and browser-based persistence. Calculation and discovery do not change the active route until the rider explicitly applies an eligible result. Saved routes remain in guest or account-scoped browser workspaces; they are not synchronized to a server.
+- **Computation:** the dedicated Web Worker evaluates bounded static or dynamic candidate searches using a captured snapshot. Geographic time-zone assets and pinned clock rules are independent of the displayed map provider. A result must pass validation and remain current before Apply is allowed; cancellation and timeout do not authorize route changes.
+- **Hosted API:** mediates provider integrations and enforces request validation, timeouts and rate limits. Enhanced discovery evaluates geographic coverage per buffered search section, selects qualified providers and can return partial results. Traditional discovery retains its separate provider configuration. Cycling routing supplies geometry for explicitly requested detours or reroutes.
+- **Build and runtime:** the Docker build prepares and verifies geographic assets before frontend compilation. In hosted mode the backend serves the built browser application and assets alongside the API on one HTTPS origin. Local development uses Vite and a separate API when needed. No provider secrets are embedded in frontend assets.
+- **Optional infrastructure:** PostgreSQL/PostGIS is not a route-storage service in this version, and Cloudflare analytics is optional. Neither is required for core route planning. The diagram describes the v1.3.0 implementation, not proof that a particular production deployment or provider is currently available.
 
 ## 3. Development and Production
 
