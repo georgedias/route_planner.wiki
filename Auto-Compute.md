@@ -6,10 +6,6 @@
 
 Auto Compute assists endurance riders in developing feasible ride plans by calculating checkpoint segment moving speeds and planned rest durations within a prescribed completion time. It preserves rider preferences, respects hard constraints and provides comparative results for explicit review before applying changes.
 
-- Primary: [Issue #6 — Auto Compute](https://github.com/georgedias/route_planner/issues/6)
-- [Accepted decisions and supplemental requirements](https://github.com/georgedias/route_planner/issues/6#issuecomment-7847985768)
-- Related: [Issue #10 — Enhanced POI Discovery](https://github.com/georgedias/route_planner/issues/10), [Issue #4 — Route Modification](https://github.com/georgedias/route_planner/issues/4)
-
 ## Functional scope
 
 | Strategy | Adjustable values |
@@ -21,19 +17,16 @@ Auto Compute assists endurance riders in developing feasible ride plans by calcu
 
 Auto Compute reuses the active route's Ride Start Date and Time, geometry, total and checkpoint segment distances, elevation data where available, target completion duration and current checkpoint schedule. Users configure preferences and constraints rather than reenter existing route information. Only explicitly designated planned stops participate; discovered POIs do not automatically become stops.
 
-## Accepted design decisions
+## How does it work
+Auto Compute executes its computationally intensive schedule optimization in a dedicated Web Worker, separate from the browser's main user-interface thread. It evaluates candidate pacing and stop-duration plans against the captured route, time limit, desired finish buffer and configured rider constraints, including nighttime pacing, terrain adjustments and checkpoint time constraints.
 
-| ID | Decision |
-| --- | --- |
-| RD-001 | Minimize deviations from preferred speed and rest values |
-| RD-002 | Allocate rest adjustments proportionally to preferred rest durations, subject to bounds and locks |
-| RD-003 | Meet target with desired buffer while preserving preferences |
-| RD-004 | Support intermediate arrival deadlines and departure constraints |
-| RD-005 | Configurable elevation-aware terrain adjustments |
-| RD-006 | Persist locked values with individual saved routes |
-| RD-007 | Single-level, session-scoped Undo |
-| RD-008 | Prevent Apply for infeasible results; provide recommendations |
-| RD-009 | Include only explicitly designated planned stops |
+This allows the interface to remain responsive and the rider to cancel a calculation. Search limits and a watchdog bound the amount of work; a result may be a verified feasible plan without a proof that it is the global optimum.
+
+Computation does not alter the active route until the rider explicitly applies a verified, current result. No remote optimization service or server-side route storage is required.
+
+### Architecture relationship
+
+<img width="755" height="556" alt="image" src="https://github.com/user-attachments/assets/a6f19d71-2398-48aa-89ed-e4c6cdde262f" />
 
 ## Conceptual system architecture
 
